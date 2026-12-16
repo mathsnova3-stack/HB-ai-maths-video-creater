@@ -1,0 +1,3329 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HB AI Maths Video Maker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#040814',
+              900: '#060B19',
+              800: '#0B132B',
+              700: '#132043',
+            },
+            neon: {
+              yellow: '#FACC15',
+              cyan: '#22D3EE',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #060B19;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.07), transparent 40%),
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .glass-card {
+      background: rgba(11, 19, 43, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glow-yellow {
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.28);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.24);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060B19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    input[type="range"] { accent-color: #22D3EE; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-neon-cyan selection:text-navy-950">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-neon-cyan via-blue-500 to-neon-yellow p-[2px] shadow-lg">
+          <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center font-mono font-extrabold text-neon-yellow text-sm sm:text-base">
+            HB
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-sm sm:text-lg tracking-tight text-white">HB AI Maths <span class="text-neon-cyan">Video Maker</span></h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-neon-yellow/15 text-neon-yellow border border-neon-yellow/30">Studio 1080p</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Viral Shorts & Reels Math Animation Generator</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnProjectsModal" type="button" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          <span class="hidden md:inline">Saved Projects</span>
+          <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-full bg-neon-cyan/20 text-neon-cyan text-[10px] font-bold">0</span>
+        </button>
+
+        <button id="btnGuideModal" type="button" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-neon-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden md:inline">GitHub Pages</span>
+        </button>
+
+        <button id="btnQuickExportTop" type="button" class="px-3 py-2 rounded-xl bg-gradient-to-r from-neon-yellow to-amber-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg glow-yellow hover:brightness-105 active:scale-95 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Export Video</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Error / Status Toast Banner -->
+  <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-lg rounded-2xl px-4 py-3 shadow-2xl border backdrop-blur-xl transition-all duration-300 flex items-start gap-3">
+    <span id="toastIcon" class="text-lg mt-0.5">💡</span>
+    <div class="flex-1 text-xs sm:text-sm font-medium" id="toastMessage">Notification message</div>
+    <button id="btnCloseToast" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-1">✕</button>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 pb-24 lg:pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / TOP: Live Video Stage & Transport Controls (5 cols on lg) -->
+    <section class="lg:col-span-5 lg:sticky lg:top-20 flex flex-col gap-3">
+      <div class="glass-card rounded-3xl p-3 sm:p-4 shadow-2xl border border-white/10">
+        <!-- Stage Top Bar: Aspect Ratio + Audio Quick Toggle + Verified Badge -->
+        <div class="flex items-center justify-between gap-1.5 mb-3 flex-wrap">
+          <div class="inline-flex rounded-xl bg-navy-950/90 p-1 border border-white/10">
+            <button id="btnAspect916" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-neon-cyan text-navy-950 shadow">
+              9:16 Shorts
+            </button>
+            <button id="btnAspect169" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+              16:9 YouTube
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btnStageAudioToggle" type="button" title="Toggle Voice & Sound FX" class="px-2.5 py-1 rounded-full bg-neon-cyan/15 border border-neon-cyan/35 text-neon-cyan text-[11px] font-extrabold flex items-center gap-1">
+              <span id="stageAudioIcon">🔊</span>
+              <span id="stageAudioLabel">Sound ON</span>
+            </button>
+            <div id="verifiedBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+              <span>✓</span>
+              <span id="verifiedText">Verified (306)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Video Canvas Wrapper -->
+        <div id="canvasStageContainer" class="relative w-full mx-auto rounded-2xl overflow-hidden bg-navy-950 border border-white/15 shadow-inner flex items-center justify-center transition-all duration-300" style="max-height: 60vh; aspect-ratio: 9 / 16;">
+          <canvas id="videoCanvas" width="1080" height="1920" class="w-full h-full object-contain block"></canvas>
+
+          <!-- Tap-to-Start / Unmute Audio Banner if browser blocked initial autoplay audio -->
+          <button id="btnUnlockAudioOverlay" type="button" class="hidden absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-navy-900/90 hover:bg-navy-800 border border-neon-yellow/50 text-neon-yellow text-[11px] font-extrabold shadow-lg flex items-center gap-1.5">
+            <span>🔈 Tap for Voice & SFX</span>
+          </button>
+
+          <!-- Recording Live Indicator Overlay -->
+          <div id="recordingOverlay" class="hidden absolute top-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-600/90 text-white text-xs font-extrabold tracking-wide shadow-lg animate-pulse">
+            <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            <span id="recordingStatusLabel">REC 1080P...</span>
+          </div>
+        </div>
+
+        <!-- Timeline Scrubber -->
+        <div class="mt-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span id="timeCurrentLabel">00:00.0</span>
+            <span id="stepIndicatorLabel" class="text-neon-cyan font-bold">Step 1 / 5</span>
+            <span id="timeTotalLabel">00:12.0</span>
+          </div>
+          <input id="timelineScrubber" type="range" min="0" max="1000" value="0" class="w-full h-2 bg-navy-950 rounded-lg cursor-pointer" />
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btnRestart" type="button" title="Restart" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+            <button id="btnPrevStep" type="button" title="Previous Step" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+
+          <button id="btnPlayPause" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-neon-cyan to-teal-400 text-navy-950 font-extrabold text-sm shadow-lg glow-cyan hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2">
+            <svg id="iconPlay" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="playPauseLabel">Play Video</span>
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btnNextStep" type="button" title="Next Step" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="btnSaveProject" type="button" title="Save Project Locally" class="p-2.5 rounded-xl bg-neon-yellow/15 hover:bg-neon-yellow/25 border border-neon-yellow/30 text-neon-yellow active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: Studio Controls Panel (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+
+      <!-- Studio Tab Bar -->
+      <div class="glass-card rounded-2xl p-1.5 grid grid-cols-6 gap-1 border border-white/10 sticky top-[60px] lg:static z-30">
+        <button data-tab="solve" type="button" class="studio-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30">
+          <span>🧮</span><span>Solver</span>
+        </button>
+        <button data-tab="doubt" type="button" class="studio-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>💬</span><span>Doubt AI</span>
+        </button>
+        <button data-tab="templates" type="button" class="studio-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>⚡</span><span>Templates</span>
+        </button>
+        <button data-tab="voice" type="button" class="studio-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>🎙️</span><span>Voice</span>
+        </button>
+        <button data-tab="style" type="button" class="studio-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>🎨</span><span>Design</span>
+        </button>
+        <button data-tab="export" type="button" class="studio-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>🎬</span><span>Export</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: SOLVER & STEPS EDITOR -->
+      <div id="tab-solve" class="tab-panel space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <span class="text-neon-yellow">1.</span> Enter Maths Question
+            </h2>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400">Language:</span>
+              <select id="quickLangSelect" class="bg-navy-950 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-neon-cyan focus:outline-none">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="brx">बर' (Bodo)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Input Box -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="mathInput"
+              type="text"
+              value="18 × 17"
+              placeholder="e.g., 18 × 17, 125 × 25, 456 ÷ 12, 85², 2x + 7 = 19, 3/4 + 2/5"
+              class="flex-1 bg-navy-950/90 border border-white/15 focus:border-neon-cyan rounded-2xl px-4 py-3.5 font-mono text-base sm:text-lg font-bold text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button id="btnSolveGenerate" type="button" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-neon-yellow to-amber-400 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg glow-yellow hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2 whitespace-nowrap">
+              <span>✨ Animate Solution</span>
+            </button>
+          </div>
+
+          <!-- Quick Try Examples -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tap to test instant math tricks:</p>
+              <div class="flex items-center gap-1.5">
+                <select id="quizCategorySelect" class="bg-navy-950 border border-white/15 rounded-xl px-2 py-1 text-[11px] font-bold text-slate-200 focus:outline-none">
+                  <option value="all">All Tricks</option>
+                  <option value="muldiv">Mul &amp; Div</option>
+                  <option value="powers">Squares &amp; Cubes</option>
+                  <option value="algfrac">Algebra &amp; Fractions</option>
+                  <option value="geometry">Geometry</option>
+                </select>
+                <button id="btnRandomQuiz" type="button" class="px-3 py-1 rounded-xl bg-neon-cyan/20 hover:bg-neon-cyan/30 border border-neon-cyan/40 text-neon-cyan text-[11px] font-extrabold transition">
+                  🎲 Random Quiz
+                </button>
+              </div>
+            </div>
+            <div id="quickExamplesRow" class="flex flex-wrap gap-1.5">
+              <button type="button" data-expr="18 × 17" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">18 × 17</button>
+              <button type="button" data-expr="125 × 25" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">125 × 25</button>
+              <button type="button" data-expr="456 ÷ 12" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">456 ÷ 12</button>
+              <button type="button" data-expr="85²" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">85² Trick</button>
+              <button type="button" data-expr="2x + 7 = 19" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">2x + 7 = 19</button>
+              <button type="button" data-expr="3/4 + 2/5" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">3/4 + 2/5</button>
+              <button type="button" data-expr="Circle r = 7" class="quick-expr-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">Circle r = 7</button>
+            </div>
+          </div>
+
+          <!-- Interactive Random Quiz Challenge Box -->
+          <div id="quizChallengeCard" class="hidden p-3.5 rounded-2xl bg-navy-950/90 border border-neon-yellow/35 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-neon-yellow/20 text-neon-yellow text-[10px] font-extrabold uppercase">Quiz Challenge</span>
+                <span id="quizPromptText" class="font-mono text-sm font-extrabold text-white"></span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-mono">
+                <span id="quizTimerBadge" class="px-2 py-0.5 rounded-lg bg-white/10 text-neon-cyan font-bold">15s</span>
+                <span id="quizScoreBadge" class="text-neon-yellow font-bold">Score: 0 | Streak: 0</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="quizAnswerInput" type="text" placeholder="Type your answer (e.g., 306 or x = 6)..." class="flex-1 bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-bold text-white focus:border-neon-cyan focus:outline-none" />
+              <button id="btnCheckQuizAnswer" type="button" class="px-3.5 py-2 rounded-xl bg-neon-yellow text-navy-950 text-xs font-extrabold">Check Answer</button>
+              <button id="btnQuizToVideo" type="button" class="px-3.5 py-2 rounded-xl bg-neon-cyan/20 border border-neon-cyan/40 text-neon-cyan text-xs font-extrabold">🎬 Make Video</button>
+              <button id="btnNextQuizQuestion" type="button" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold">Next 🎲</button>
+            </div>
+            <p id="quizFeedbackText" class="text-xs text-slate-300"></p>
+          </div>
+
+          <!-- File Upload (.txt, .md, .csv, .json, .png, .jpg, .webp) & Uploaded Questions Queue -->
+          <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-white">Upload Questions File or Math Image</div>
+                <div class="text-[11px] text-slate-400">Supports .txt, .md, .csv, .json lists or .png/.jpg/.webp images</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-neon-cyan transition">
+                  <span>📄 Upload File / Image</span>
+                  <input id="questionsFileInput" type="file" accept=".txt,.md,.csv,.json,image/png,image/jpeg,image/webp" class="hidden" />
+                </label>
+                <button id="btnClearUploadedQueue" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-300 text-[11px] font-bold">Clear</button>
+              </div>
+            </div>
+            <div id="uploadedQuestionsQueue" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <!-- Optional AI Deep Solve & Translate Bar -->
+          <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs text-slate-400">
+              <span class="text-neon-cyan font-bold">Smart Engine:</span> Verified Vedic & step-by-step math solver + optional Gemini AI enhancement.
+            </div>
+            <button id="btnAiEnhance" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+              <span>🤖 AI Deep Solve & Translate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Script & Formula Editor -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-white">Animated Steps & Narration Script</h3>
+              <p class="text-xs text-slate-400">Edit any step formula or explanation text below — updates video & voice immediately.</p>
+            </div>
+            <button id="btnAddCustomStep" type="button" class="px-3 py-1.5 rounded-xl bg-neon-cyan/15 hover:bg-neon-cyan/25 border border-neon-cyan/30 text-neon-cyan text-xs font-bold">
+              + Add Step
+            </button>
+          </div>
+
+          <div id="stepsListContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <!-- Dynamically populated step cards -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1B: AI MATHS DOUBT CHAT ASSISTANT -->
+      <div id="tab-doubt" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                <span class="text-neon-cyan">💬</span> AI Maths Doubt Chat
+              </h2>
+              <p class="text-xs text-slate-400">Ask any math doubt, rule, concept, or follow-up question in English, Hindi, or Bodo.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnClearDoubtChat" type="button" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/25 text-red-300 text-xs font-bold transition">
+                Clear Chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Doubt Chips -->
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Tap a common math doubt:</p>
+            <div id="quickDoubtChipsRow" class="flex flex-wrap gap-1.5">
+              <button type="button" data-doubt="Why is negative times negative positive? (-4) × (-3)" class="doubt-chip-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-yellow/20 hover:text-neon-yellow border border-white/10 text-xs font-semibold transition">Why (−) × (−) = (+)</button>
+              <button type="button" data-doubt="How to solve quadratic equation x^2 - 5x + 6 = 0 step by step?" class="doubt-chip-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-yellow/20 hover:text-neon-yellow border border-white/10 text-xs font-semibold transition">Quadratic x²−5x+6=0</button>
+              <button type="button" data-doubt="How to find LCM and HCF of 12 and 18?" class="doubt-chip-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-yellow/20 hover:text-neon-yellow border border-white/10 text-xs font-semibold transition">LCM &amp; HCF of 12, 18</button>
+              <button type="button" data-doubt="How to calculate 25% of 360 using fast trick?" class="doubt-chip-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-yellow/20 hover:text-neon-yellow border border-white/10 text-xs font-semibold transition">25% of 360 Trick</button>
+              <button type="button" data-doubt="How to simplify ratio 24:36?" class="doubt-chip-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-yellow/20 hover:text-neon-yellow border border-white/10 text-xs font-semibold transition">Simplify Ratio 24:36</button>
+              <button type="button" data-doubt="Why does dividing by a fraction multiply by its reciprocal? 3/4 ÷ 2/5" class="doubt-chip-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-yellow/20 hover:text-neon-yellow border border-white/10 text-xs font-semibold transition">Divide Fractions Rule</button>
+            </div>
+          </div>
+
+          <!-- Chat Conversation Feed -->
+          <div id="doubtChatFeed" class="space-y-3 max-h-[420px] overflow-y-auto p-3 rounded-2xl bg-navy-950/90 border border-white/10">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Doubt Input Composer -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="doubtChatInput"
+              type="text"
+              placeholder="Ask any math doubt (e.g., How to find LCM of 15 and 20, or solve x^2 - 9 = 0)..."
+              class="flex-1 bg-navy-950 border border-white/15 focus:border-neon-cyan rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button id="btnAskDoubtAi" type="button" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-neon-cyan to-teal-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg glow-cyan hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>🤖 Ask &amp; Solve</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEMPLATES LIBRARY -->
+      <div id="tab-templates" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">Viral Maths Video Templates</h2>
+            <p class="text-xs text-slate-400">Tap any template to load pre-built animations, arrows, geometry diagrams, and multi-language explanations.</p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="templateCategoryFilters">
+            <button type="button" data-cat="all" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold">All Tricks</button>
+            <button type="button" data-cat="multiplication" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Multiplication</button>
+            <button type="button" data-cat="division" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Division</button>
+            <button type="button" data-cat="powers" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Squares & Cubes</button>
+            <button type="button" data-cat="algebra" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Algebra</button>
+            <button type="button" data-cat="geometry" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Geometry</button>
+          </div>
+
+          <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: VOICE & LANGUAGES -->
+      <div id="tab-voice" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Language & Synchronized Voice Narration</h2>
+
+          <!-- Language Selector Cards -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-lang="en" id="langCard-en" class="lang-card p-3 rounded-2xl border border-neon-cyan bg-neon-cyan/15 text-left transition">
+              <div class="text-lg mb-1">🇬🇧</div>
+              <div class="font-extrabold text-sm text-white">English</div>
+              <div class="text-[11px] text-neon-cyan">Global / Indian</div>
+            </button>
+            <button type="button" data-lang="hi" id="langCard-hi" class="lang-card p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition">
+              <div class="text-lg mb-1">🇮🇳</div>
+              <div class="font-extrabold text-sm text-white">हिन्दी</div>
+              <div class="text-[11px] text-slate-400">Hindi Explanation</div>
+            </button>
+            <button type="button" data-lang="brx" id="langCard-brx" class="lang-card p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition">
+              <div class="text-lg mb-1">🏔️</div>
+              <div class="font-extrabold text-sm text-white">बर' (Bodo)</div>
+              <div class="text-[11px] text-slate-400">सानखान्थि बर' राव</div>
+            </button>
+          </div>
+
+          <!-- Voice & Sound Effects Controls -->
+          <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Voice Engine Mode</label>
+                <select id="voiceEngineModeSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-neon-cyan">
+                  <option value="auto">Auto (Voice + Sound FX)</option>
+                  <option value="speech">Speech Only</option>
+                  <option value="sfx">Sound FX Only</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Voice Status</label>
+                <div id="voiceStatusReadout" class="w-full bg-navy-900/90 border border-white/10 rounded-xl px-3 py-2 text-[11px] font-mono text-emerald-300 truncate">
+                  Checking speech engine...
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1 border-t border-white/10">
+              <div>
+                <div class="text-sm font-bold text-white">Voice Narration (Text-to-Speech)</div>
+                <div class="text-xs text-slate-400">Speaks each step in sync with the animation</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="toggleTts" type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-neon-cyan"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <div>
+                <div class="text-sm font-bold text-white">Animated Sound Effects (Pop, Whoosh & Chime)</div>
+                <div class="text-xs text-slate-400">Synthesized Web Audio cues as numbers & answers appear</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="toggleSfx" type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-neon-yellow"></div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Voice Persona (Male / Female)</label>
+                <select id="voiceGenderSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                  <option value="female">Female Teacher Voice</option>
+                  <option value="male">Male Teacher Voice</option>
+                  <option value="auto">Auto Best Available</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">System TTS Voice</label>
+                <select id="systemVoiceSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                  <option value="">Auto Match Language & Gender</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex-1">
+                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                  <span>Voice Speed</span>
+                  <span id="ttsRateLabel" class="font-mono text-neon-cyan">1.00x</span>
+                </div>
+                <input id="ttsRateSlider" type="range" min="0.7" max="1.4" step="0.05" value="1.0" class="w-full">
+              </div>
+              <button id="btnTestVoice" type="button" class="px-3.5 py-2 rounded-xl bg-neon-cyan/20 hover:bg-neon-cyan/30 text-xs font-extrabold text-neon-cyan border border-neon-cyan/35">
+                🔊 Test Voice & SFX
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: VISUAL EDITOR & BRANDING -->
+      <div id="tab-style" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Video Styling, Speed & Channel Branding</h2>
+
+          <!-- Channel Name & Logo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Channel Name Watermark</label>
+              <input id="channelNameInput" type="text" value="HB Maths Tricks" maxlength="32" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:border-neon-cyan focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Channel Logo (PNG/JPG)</label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 cursor-pointer px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-white/25 text-xs font-bold text-center text-slate-200 transition">
+                  <span>📁 Upload Logo</span>
+                  <input id="channelLogoInput" type="file" accept="image/*" class="hidden">
+                </label>
+                <button id="btnClearLogo" type="button" class="px-3 py-2.5 rounded-xl bg-red-500/15 text-red-300 text-xs font-bold border border-red-500/20">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animation Speed & Step Duration -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-navy-950/70 border border-white/10">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-300">Animation Speed</span>
+                <span id="animSpeedLabel" class="font-mono text-neon-cyan">1.0x</span>
+              </div>
+              <input id="animSpeedSlider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-300">Seconds Per Step</span>
+                <span id="stepDurationLabel" class="font-mono text-neon-yellow">2.6s</span>
+              </div>
+              <input id="stepDurationSlider" type="range" min="1.5" max="5.0" step="0.1" value="2.6" class="w-full">
+            </div>
+          </div>
+
+          <!-- Color Palette & Background Theme -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold text-slate-300">Glowing Number & Highlight Colors</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-2.5 rounded-2xl bg-navy-950/80 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Numbers</span>
+                <input id="colorPrimaryInput" type="color" value="#FFFFFF" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer">
+              </div>
+              <div class="p-2.5 rounded-2xl bg-navy-950/80 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Arrows/Box</span>
+                <input id="colorAccentInput" type="color" value="#22D3EE" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer">
+              </div>
+              <div class="p-2.5 rounded-2xl bg-navy-950/80 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Answer</span>
+                <input id="colorHighlightInput" type="color" value="#FACC15" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="presetNavy" class="px-3 py-1.5 rounded-xl bg-navy-950 border border-neon-cyan/40 text-xs font-bold text-neon-cyan">Navy & Cyan (Default)</button>
+              <button type="button" id="presetRoyal" class="px-3 py-1.5 rounded-xl bg-purple-950/70 border border-pink-400/40 text-xs font-bold text-pink-300">Royal Neon</button>
+              <button type="button" id="presetChalk" class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-400/40 text-xs font-bold text-emerald-300">Chalkboard Pro</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: VIDEO EXPORT (1080p MP4 / WebM) -->
+      <div id="tab-export" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Export HD Maths Video</h2>
+              <p class="text-xs text-slate-400">Renders directly from the 1080p canvas with synthesized audio track using MediaRecorder.</p>
+            </div>
+            <span id="supportedCodecBadge" class="px-2.5 py-1 rounded-full bg-neon-cyan/15 border border-neon-cyan/30 text-neon-cyan text-[11px] font-mono font-bold">
+              Ready
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl bg-navy-950/80 border border-white/10">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Output Resolution</label>
+              <select id="exportResolutionSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="1080">1080p Full HD (1080×1920 / 1920×1080)</option>
+                <option value="720">720p HD Fast Export (720×1280 / 1280×720)</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-950/80 border border-white/10">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Container Format</label>
+              <select id="exportFormatSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="auto">Auto Best (MP4 if supported / WebM)</option>
+                <option value="mp4">MP4 (H.264 / AVC when supported)</option>
+                <option value="webm">WebM (VP9 / VP8 Universal)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="exportProgressBox" class="hidden p-4 rounded-2xl bg-navy-950 border border-neon-yellow/30 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-neon-yellow" id="exportProgressText">Rendering animation frames...</span>
+              <span class="font-mono text-white" id="exportPercentText">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="exportProgressBar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-yellow transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button id="btnStartExport" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neon-yellow via-amber-400 to-yellow-300 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl glow-yellow hover:brightness-105 active:scale-98 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Render & Download Video</span>
+          </button>
+
+          <!-- Download Result Card -->
+          <div id="downloadResultCard" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-emerald-300">✅ Video Ready for Download!</div>
+              <div id="downloadMetaText" class="text-xs text-slate-300 mt-0.5">1080×1920 • 30 FPS</div>
+            </div>
+            <a id="downloadVideoLink" download="HB-Maths-Trick.mp4" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-105 transition">
+              ⬇ Save Video File
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Saved Projects Modal -->
+  <div id="projectsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-5 border border-white/15 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Saved Local Projects</h3>
+        <button type="button" data-close-modal="projectsModal" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div id="savedProjectsList" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+        <!-- Populated from localStorage -->
+      </div>
+      <div class="flex justify-end">
+        <button type="button" data-close-modal="projectsModal" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-white">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Pages Publishing Instructions Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-white/15 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-neon-yellow">🚀 Publish on GitHub Pages (Free Hosting)</h3>
+        <button type="button" data-close-modal="guideModal" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Host <strong>HB AI Maths Video Maker</strong> online for free and install it as a web app on Android or Desktop:
+      </p>
+      <ol class="space-y-3 text-xs sm:text-sm text-slate-200 list-decimal list-inside bg-navy-950/80 p-4 rounded-2xl border border-white/10">
+        <li><strong class="text-neon-cyan">Save this file:</strong> Save this single-file application as <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-neon-yellow">index.html</code>.</li>
+        <li><strong class="text-neon-cyan">Create a GitHub Repository:</strong> Go to <span class="underline">github.com</span>, click <strong>+ → New repository</strong>, name it <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono">hb-maths-video-maker</code>, choose <strong>Public</strong>, and click <strong>Create repository</strong>.</li>
+        <li><strong class="text-neon-cyan">Upload index.html:</strong> Click <strong>Add file → Upload files</strong>, upload <code class="font-mono text-neon-yellow">index.html</code>, and click <strong>Commit changes</strong>.</li>
+        <li><strong class="text-neon-cyan">Turn on GitHub Pages:</strong> Open repository <strong>Settings → Pages</strong>. Under <em>Build and deployment → Branch</em>, choose <strong>main</strong> and folder <strong>/(root)</strong>, then click <strong>Save</strong>.</li>
+        <li><strong class="text-neon-cyan">Use on Android:</strong> Open <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-emerald-300">https://YOUR-USERNAME.github.io/hb-maths-video-maker/</code> in Chrome on Android and tap <strong>⋮ → Add to Home screen</strong>.</li>
+      </ol>
+      <div class="flex justify-end">
+        <button type="button" data-close-modal="guideModal" class="px-5 py-2.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 4B. INTERACTIVE AI MATHS DOUBT CHAT ENGINE (EN / HI / BODO + AI + VIDEO)
+    // =========================================================================
+    const DOUBT_CHAT_KEY = "hb_ai_maths_doubt_chat_v1";
+    let doubtChatHistory = [];
+
+    function getDefaultDoubtWelcome(lang = APP_STATE.lang) {
+      if (lang === "hi") {
+        return {
+          role: "assistant",
+          title: "गणित संदेह सहायक तैयार है",
+          text: "कोई भी गणित का सवाल या नियम पूछें—जैसे (-4) × (-3) धनात्मक क्यों होता है, द्विघात समीकरण (x^2 - 5x + 6 = 0), LCM/HCF या प्रतिशत ट्रिक। किसी भी उत्तर को सीधे एनिमेटेड वीडियो में बदलें!",
+          videoQuestion: "2x + 7 = 19",
+          steps: [
+            { formula: "Doubt → Step-by-Step Logic", subFormula: "आसान भाषा में नियम", narration: "अपना गणित का प्रश्न पूछें और तुरंत चरणबद्ध हल पाएं।" }
+          ]
+        };
+      }
+      if (lang === "brx") {
+        return {
+          role: "assistant",
+          title: "सानखान्थि सोंलु सुफुंग्रा हेफाजाबगिरि",
+          text: "नोंथाङा जायखिजाया सानखान्थि सोंलु एबा नेम सोंनो हागोन—जेरै (-4) × (-3) मानो दाजाब अनजिमा (positive) जायो, द्विघात समानथाइ (x^2 - 5x + 6 = 0), LCM/HCF एबा जौखोन्दो (percentage) आदब। फिननायखौ सिराङै भिदिअआव सोलायनो हागोन!",
+          videoQuestion: "2x + 7 = 19",
+          steps: [
+            { formula: "Doubt → Step-by-Step Logic", subFormula: "गोरलै रावजों नेम", narration: "नोंथाङा सानखान्थि सोंलु सोंनानै गोरलैयै सुफुंनाय फिननाय मोननो हागोन।" }
+          ]
+        };
+      }
+      return {
+        role: "assistant",
+        title: "AI Maths Doubt Tutor Ready",
+        text: "Ask any math doubt, rule, or concept—such as why negative times negative is positive, how to factor x^2 - 5x + 6 = 0, LCM/HCF, percentage shortcuts, or fraction division. Click 'Turn Doubt Into Video' on any answer to animate it immediately!",
+        videoQuestion: "2x + 7 = 19",
+        steps: [
+          { formula: "Doubt → Verified Steps", subFormula: "Clear Concept + Video Ready", narration: "Ask any math question and turn the solution into an animated video in one tap." }
+        ]
+      };
+    }
+
+    function solveMathDoubtLocally(rawDoubt, lang = APP_STATE.lang) {
+      const q = String(rawDoubt || "").trim();
+      const lower = q.toLowerCase();
+
+      // 1. Quadratic equation (e.g., x^2 - 5x + 6 = 0 or x² - 5x + 6 = 0)
+      const quadMatch = q.replace(/²/g, "^2").replace(/\s+/g, "").match(/^([+-]?\d*)x\^2([+-]\d*)x([+-]\d+)=0$/i);
+      if (quadMatch) {
+        const a = quadMatch[1] === "" || quadMatch[1] === "+" ? 1 : quadMatch[1] === "-" ? -1 : parseInt(quadMatch[1], 10);
+        const b = quadMatch[2] === "" || quadMatch[2] === "+" ? 1 : quadMatch[2] === "-" ? -1 : parseInt(quadMatch[2] || "0", 10);
+        const c = parseInt(quadMatch[3], 10);
+        const disc = b * b - 4 * a * c;
+        if (disc >= 0) {
+          const r1 = (-b + Math.sqrt(disc)) / (2 * a);
+          const r2 = (-b - Math.sqrt(disc)) / (2 * a);
+          const x1 = Number(r1.toFixed(4));
+          const x2 = Number(r2.toFixed(4));
+          const f1 = x1 >= 0 ? `(x - ${x1})` : `(x + ${Math.abs(x1)})`;
+          const f2 = x2 >= 0 ? `(x - ${x2})` : `(x + ${Math.abs(x2)})`;
+          return {
+            title: lang === "brx" ? "द्विघात समानथाइ सुफुंनाय" : lang === "hi" ? "द्विघात समीकरण हल" : "Quadratic Equation Solution",
+            text: lang === "brx"
+              ? `समानथाइ ${q} खौ गुणनियक (factorize) खालामनानै x नि मोननै मान x = ${x1} आरो x = ${x2} मोनो।`
+              : lang === "hi"
+                ? `समीकरण ${q} के गुणनखंड करने पर x के दो मान x = ${x1} और x = ${x2} मिलते हैं।`
+                : `Factoring ${q} gives ${f1}${f2} = 0, so the roots are x = ${x1} and x = ${x2}.`,
+            videoQuestion: `${Math.abs(a) > 1 ? a : 2}x + ${Math.abs(c) || 6} = ${Math.abs(b) + 12}`,
+            steps: [
+              { formula: q, subFormula: "Quadratic Form ax² + bx + c = 0", boxHighlight: true, narration: `Given quadratic equation is ${q}.` },
+              { formula: `${f1}${f2} = 0`, subFormula: "Split middle term & factor", visualType: "arrow_down", narration: `Factor into ${f1} times ${f2} equals zero.` },
+              { formula: `x = ${x1}  or  x = ${x2}`, subFormula: "Verified Roots ✓", isFinal: true, narration: `The solutions are x equals ${x1} and x equals ${x2}.` }
+            ]
+          };
+        }
+      }
+
+      // 2. Negative times negative rule
+      if (/negative.*negative|minus.*minus|\(-\s*\d+\)\s*[×x*]\s*\(-\s*\d+\)|why.*negative/i.test(lower)) {
+        const pairMatch = q.match(/\(-\s*(\d+)\s*\)\s*[×x*]\s*\(-\s*(\d+)\s*\)/);
+        const n1 = pairMatch ? parseInt(pairMatch[1], 10) : 4;
+        const n2 = pairMatch ? parseInt(pairMatch[2], 10) : 3;
+        const prod = n1 * n2;
+        return {
+          title: lang === "brx" ? "दानख' × दानख' = दाजाब मानो जायो?" : lang === "hi" ? "(−) × (−) = (+) क्यों होता है?" : "Why Negative × Negative = Positive",
+          text: lang === "brx"
+            ? `सानजाबनायाव '−' सिनआ दिशानि (opposite direction) उलथायनायखौ फोरमायो। (-${n1}) नि उलथा दिशानि ${n2} खेब सानजाबोब्ला दाजाब +${prod} मोनो।`
+            : lang === "hi"
+              ? `गुणा में '−' चिह्न विपरीत दिशा को दर्शाता है। (−${n1}) की विपरीत दिशा को ${n2} बार लेने पर धनात्मक +${prod} प्राप्त होता है।`
+              : `Multiplying by a negative flips direction on the number line. Flipping (-${n1}) ${n2} times lands on positive +${prod}.`,
+          videoQuestion: `${n1} × ${n2}`,
+          steps: [
+            { formula: `(-${n1}) × (-${n2})`, subFormula: "Two sign reversals cancel out", boxHighlight: true, narration: `Negative times negative reverses direction twice, giving positive.` },
+            { formula: `${n1} × ${n2} = +${prod}`, subFormula: "Verified Positive Result ✓", isFinal: true, narration: `Minus ${n1} times minus ${n2} equals positive ${prod}.` }
+          ]
+        };
+      }
+
+      // 3. LCM and HCF
+      const lcmHcfMatch = q.match(/(\d+)\s*(?:and|,|&)\s*(\d+)/i);
+      if (/lcm|hcf|gcd/i.test(lower) && lcmHcfMatch) {
+        const a = parseInt(lcmHcfMatch[1], 10);
+        const b = parseInt(lcmHcfMatch[2], 10);
+        const h = gcd(a, b);
+        const l = (a * b) / h;
+        return {
+          title: lang === "brx" ? `LCM आरो HCF (${a}, ${b})` : lang === "hi" ? `LCM और HCF (${a}, ${b})` : `LCM & HCF of ${a} and ${b}`,
+          text: lang === "brx"
+            ? `${a} आरो ${b} नि HCF (गोजौसिन रानग्रा) = ${h} आरो LCM (खमसिन दाजाबग्रा) = ${l}। नेम: LCM × HCF = ${a} × ${b} = ${a * b}।`
+            : lang === "hi"
+              ? `${a} और ${b} का HCF = ${h} तथा LCM = ${l} है। नियम: LCM × HCF = ${a} × ${b} = ${a * b}।`
+              : `For ${a} and ${b}, HCF = ${h} and LCM = ${l}. Check: LCM × HCF = ${l} × ${h} = ${a * b} (${a} × ${b}).`,
+          videoQuestion: `${a} × ${b}`,
+          steps: [
+            { formula: `HCF(${a}, ${b}) = ${h}`, subFormula: "Highest Common Factor", boxHighlight: true, narration: `The highest common factor of ${a} and ${b} is ${h}.` },
+            { formula: `LCM(${a}, ${b}) = ${l}`, subFormula: `(${a} × ${b}) ÷ ${h} = ${l}`, visualType: "arrow_down", isFinal: true, narration: `The least common multiple is ${l}.` }
+          ]
+        };
+      }
+
+      // 4. Percentage trick (e.g., 25% of 360)
+      const pctMatch = q.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of)?\s*(\d+(?:\.\d+)?)/i);
+      if (pctMatch) {
+        const pct = parseFloat(pctMatch[1]);
+        const base = parseFloat(pctMatch[2]);
+        const val = Number(((pct / 100) * base).toPrecision(10));
+        return {
+          title: lang === "brx" ? "जौखोन्दो (Percentage) गोरलै आदब" : lang === "hi" ? "प्रतिशत आसान ट्रिक" : "Percentage Shortcut",
+          text: lang === "brx"
+            ? `${base} नि ${pct}% = (${pct} ÷ 100) × ${base} = ${val}।`
+            : lang === "hi"
+              ? `${base} का ${pct}% = (${pct} ÷ 100) × ${base} = ${val}।`
+              : `${pct}% of ${base} = (${pct}/100) × ${base} = ${val}.`,
+          videoQuestion: `${pct} × ${base}`,
+          steps: [
+            { formula: `${pct}% of ${base}`, subFormula: `= (${pct} ÷ 100) × ${base}`, boxHighlight: true, narration: `Convert ${pct} percent to fraction and multiply by ${base}.` },
+            { formula: `= ${val}`, subFormula: "Verified Percentage ✓", isFinal: true, narration: `The answer is ${val}.` }
+          ]
+        };
+      }
+
+      // 5. Ratio simplification (e.g., 24:36 or 24/36)
+      const ratioMatch = q.match(/(\d+)\s*[:/]\s*(\d+)/);
+      if (/ratio|simplify/i.test(lower) && ratioMatch) {
+        const r1 = parseInt(ratioMatch[1], 10);
+        const r2 = parseInt(ratioMatch[2], 10);
+        const gVal = gcd(r1, r2);
+        return {
+          title: lang === "brx" ? "रुजु (Ratio) गोरलै खालामनाय" : lang === "hi" ? "अनुपात सरल करना" : "Simplifying Ratios",
+          text: lang === "brx"
+            ? `मोननैबो अनजिमाखौ HCF (${gVal}) जों रानोब्ला ${r1}:${r2} नि गोरलै रुजुआ ${r1 / gVal}:${r2 / gVal} जायो।`
+            : lang === "hi"
+              ? `दोनों संख्याओं को HCF (${gVal}) से भाग देने पर ${r1}:${r2} का सरल अनुपात ${r1 / gVal}:${r2 / gVal} आता है।`
+              : `Dividing both terms of ${r1}:${r2} by their GCD (${gVal}) gives the simplest ratio ${r1 / gVal}:${r2 / gVal}.`,
+          videoQuestion: `${r1} ÷ ${gVal}`,
+          steps: [
+            { formula: `${r1} : ${r2}  (GCD = ${gVal})`, subFormula: "Divide both parts by common factor", boxHighlight: true, narration: `Divide both ${r1} and ${r2} by ${gVal}.` },
+            { formula: `${r1 / gVal} : ${r2 / gVal}`, subFormula: "Simplest Ratio ✓", isFinal: true, narration: `Simplified ratio is ${r1 / gVal} to ${r2 / gVal}.` }
+          ]
+        };
+      }
+
+      // 6. Try direct math expression inside the doubt text
+      const exprMatch = q.match(/(?:\d+\s*(?:²|\^2|³|\^3)|[+-]?\d*x\s*[+-]\s*\d+\s*=\s*[+-]?\d+|\d+\/\d+\s*[+-×÷*/]\s*\d+\/\d+|\d+(?:\.\d+)?\s*[×x*÷/+-]\s*\d+(?:\.\d+)?)/i);
+      if (exprMatch) {
+        try {
+          const solvedDirect = solveMathProblem(exprMatch[0], lang);
+          return {
+            title: lang === "brx" ? "सोंलु सुफुंनाय फिननाय" : lang === "hi" ? "संदेह का चरणबद्ध हल" : "Step-by-Step Doubt Solution",
+            text: lang === "brx"
+              ? `"${q}" नि थाखाय ${solvedDirect.question} खौ सुफुंनानै थार फिननाया ${solvedDirect.verifiedAnswer} मोनो।`
+              : lang === "hi"
+                ? `"${q}" के लिए ${solvedDirect.question} हल करने पर सही उत्तर ${solvedDirect.verifiedAnswer} आता है।`
+                : `Solving ${solvedDirect.question} for "${q}" gives the verified answer ${solvedDirect.verifiedAnswer}.`,
+            videoQuestion: solvedDirect.question,
+            steps: solvedDirect.steps
+          };
+        } catch (_) {}
+      }
+
+      // 7. General conceptual math tutor response
+      return {
+        title: lang === "brx" ? "सानखान्थि नेम बेखेवनाय" : lang === "hi" ? "गणित अवधारणा स्पष्टीकरण" : "Maths Concept Explanation",
+        text: lang === "brx"
+          ? `सोंलु "${q}" नि थाखाय: गिबियाव होनाय अनजिमा एबा समानथाइखौ सिनायना ला, BODMAS नेम बादि ब्रैकेट आरो सानजाब/रानखौ सिगाङाव सुफुं, आरो जोबथायाव फिननायखौ सिगांनि सोंलुजों रुजुना नाय।`
+          : lang === "hi"
+            ? `"${q}" के लिए: पहले दिए गए मान या समीकरण को पहचानें, BODMAS नियम के अनुसार ब्रैकेट व गुणा/भाग हल करें, और अंत में उत्तर की जाँच करें।`
+            : `For "${q}": identify the given values or equation, follow BODMAS order of operations step by step, and verify your final result by substituting back.`,
+        videoQuestion: "18 × 17",
+        steps: [
+          { formula: q.slice(0, 38), subFormula: "Identify Rule & Given Values", boxHighlight: true, narration: `Breaking down your math doubt: ${q}.` },
+          { formula: "Apply Rule → Verify Result", subFormula: "Step-by-Step Check ✓", isFinal: true, narration: `Follow each step cleanly and verify your final answer.` }
+        ]
+      };
+    }
+
+    async function askDoubtTutor(rawDoubt) {
+      const doubtText = String(rawDoubt || "").trim();
+      if (!doubtText) {
+        showToast("Please type or tap a math doubt first.", "error");
+        return;
+      }
+
+      SoundEngine.unlock();
+      doubtChatHistory.push({ role: "user", text: doubtText });
+      renderDoubtChatFeed();
+
+      const btn = document.getElementById("btnAskDoubtAi");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> <span>Solving...</span>`;
+
+      let reply = solveMathDoubtLocally(doubtText, APP_STATE.lang);
+
+      // Optional Gemini AI enhancement without embedding secret keys in frontend code
+      try {
+        const apiKey = "";
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const langName = APP_STATE.lang === "hi" ? "Hindi (Devanagari)" : APP_STATE.lang === "brx" ? "fluent Bodo (बर' राव in Devanagari script)" : "English";
+        const payload = {
+          contents: [{
+            parts: [{
+              text: `You are a friendly math teacher helping with a student doubt: "${doubtText}".
+Respond in ${langName} with clear, simple explanation.
+Return JSON with:
+- "title": short heading
+- "text": clear explanation in ${langName}
+- "videoQuestion": a clean solvable math expression (like "18 × 17", "456 ÷ 12", "2x + 7 = 19", "85²", or "3/4 + 2/5") that can be animated on canvas
+- "steps": array of 2-3 objects with { "formula": string, "subFormula": string, "narration": string }`
+            }]
+          }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING" },
+                text: { type: "STRING" },
+                videoQuestion: { type: "STRING" },
+                steps: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      formula: { type: "STRING" },
+                      subFormula: { type: "STRING" },
+                      narration: { type: "STRING" }
+                    },
+                    required: ["formula", "subFormula", "narration"]
+                  }
+                }
+              },
+              required: ["title", "text", "videoQuestion", "steps"]
+            }
+          }
+        };
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (rawJson) {
+            const parsed = JSON.parse(rawJson);
+            if (parsed.text && Array.isArray(parsed.steps) && parsed.steps.length) {
+              reply = {
+                title: parsed.title || reply.title,
+                text: parsed.text,
+                videoQuestion: parsed.videoQuestion || reply.videoQuestion,
+                steps: parsed.steps
+              };
+            }
+          }
+        }
+      } catch (_) {}
+
+      doubtChatHistory.push({
+        role: "assistant",
+        title: reply.title,
+        text: reply.text,
+        videoQuestion: reply.videoQuestion,
+        steps: reply.steps
+      });
+
+      try {
+        localStorage.setItem(DOUBT_CHAT_KEY, JSON.stringify(doubtChatHistory.slice(-30)));
+      } catch (_) {}
+
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+      renderDoubtChatFeed();
+      SoundEngine.playStepPop(2);
+      speakText(reply.text);
+    }
+
+    function turnDoubtIntoVideo(msgIndex) {
+      const msg = doubtChatHistory[msgIndex];
+      if (!msg) return;
+      SoundEngine.unlock();
+
+      const candidateQ = msg.videoQuestion || "18 × 17";
+      document.getElementById("mathInput").value = candidateQ;
+
+      try {
+        const solved = solveMathProblem(candidateQ, APP_STATE.lang);
+        APP_STATE.question = solved.question;
+        APP_STATE.category = msg.title || solved.category;
+        APP_STATE.verifiedAnswer = solved.verifiedAnswer;
+        APP_STATE.steps = solved.steps;
+        document.getElementById("verifiedText").textContent = `${I18N[APP_STATE.lang].verified} (${solved.verifiedAnswer})`;
+      } catch (_) {
+        APP_STATE.question = candidateQ;
+        APP_STATE.category = msg.title || "AI Doubt Solution";
+        APP_STATE.steps = (msg.steps && msg.steps.length ? msg.steps : [{ formula: candidateQ, subFormula: "Doubt Animation", narration: msg.text }]).map((s, i, arr) => ({
+          formula: s.formula,
+          subFormula: s.subFormula,
+          narration: s.narration,
+          boxHighlight: true,
+          visualType: i > 0 && i < arr.length - 1 ? "arrow_down" : undefined,
+          isFinal: i === arr.length - 1
+        }));
+      }
+
+      renderStepsEditor();
+      resetPlayback(true);
+      switchTab("solve");
+      showToast(`Loaded "${APP_STATE.question}" into animation studio!`, "success");
+    }
+
+    function renderDoubtChatFeed() {
+      const feed = document.getElementById("doubtChatFeed");
+      if (!feed) return;
+      if (!doubtChatHistory.length) {
+        doubtChatHistory = [getDefaultDoubtWelcome(APP_STATE.lang)];
+      }
+      feed.innerHTML = doubtChatHistory.map((m, idx) => {
+        if (m.role === "user") {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-neon-cyan/20 border border-neon-cyan/35 text-xs sm:text-sm font-semibold text-white">
+                ${String(m.text || "").replace(/</g, "&lt;")}
+              </div>
+            </div>
+          `;
+        }
+        const safeTitle = String(m.title || "AI Tutor").replace(/</g, "&lt;");
+        const safeText = String(m.text || "").replace(/</g, "&lt;");
+        const safeVQ = String(m.videoQuestion || "18 × 17").replace(/</g, "&lt;");
+        const miniStepsHtml = Array.isArray(m.steps) && m.steps.length
+          ? `<div class="mt-2 space-y-1">${m.steps.slice(0, 3).map(st => `
+              <div class="px-2.5 py-1.5 rounded-xl bg-navy-900/90 border border-white/10 flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-mono font-bold text-neon-yellow">${String(st.formula || "").replace(/</g, "&lt;")}</span>
+                <span class="text-slate-400 truncate">${String(st.subFormula || "").replace(/</g, "&lt;")}</span>
+              </div>
+            `).join("")}</div>`
+          : "";
+
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[92%] rounded-2xl rounded-tl-sm p-3.5 bg-navy-900/95 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-neon-yellow">${safeTitle}</span>
+                <span class="text-[10px] font-mono text-neon-cyan">${safeVQ}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${safeText}</p>
+              ${miniStepsHtml}
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" data-doubt-video-idx="${idx}" class="doubt-to-video-btn px-3 py-1.5 rounded-xl bg-gradient-to-r from-neon-yellow to-amber-400 text-navy-950 text-[11px] font-extrabold shadow transition">
+                  🎬 Turn Doubt Into Video
+                </button>
+                <button type="button" data-doubt-speak-idx="${idx}" class="doubt-speak-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-neon-cyan text-[11px] font-bold transition">
+                  🔊 Speak
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      feed.querySelectorAll(".doubt-to-video-btn").forEach(btn => {
+        btn.addEventListener("click", () => turnDoubtIntoVideo(Number(btn.dataset.doubtVideoIdx)));
+      });
+      feed.querySelectorAll(".doubt-speak-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = doubtChatHistory[Number(btn.dataset.doubtSpeakIdx)];
+          if (item && item.text) speakText(item.text);
+        });
+      });
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function loadDoubtChatHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DOUBT_CHAT_KEY) || "[]");
+        if (Array.isArray(saved) && saved.length) {
+          doubtChatHistory = saved;
+        } else {
+          doubtChatHistory = [getDefaultDoubtWelcome(APP_STATE.lang)];
+        }
+      } catch (_) {
+        doubtChatHistory = [getDefaultDoubtWelcome(APP_STATE.lang)];
+      }
+      renderDoubtChatFeed();
+    }
+
+    // =========================================================================
+    // 5. TEMPLATES LIBRARY
+    // =========================================================================
+    const TEMPLATES = [
+          <!-- File Upload (.txt, .md, .csv, .json, .pdf, image/*) & Phone Storage Auto-Solver -->
+          <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-white">Phone Storage &amp; Random Math Auto-Solver</div>
+                <div id="phoneStorageStatusText" class="text-[11px] text-slate-400">Pick from phone storage (image/*, .txt, .csv, .md, .json, .pdf) or auto-pick a random question &amp; solve.</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-neon-cyan transition">
+                  <span>📱 Pick from Phone Storage</span>
+                  <input id="questionsFileInput" type="file" accept="image/*,.txt,.csv,.md,.json,.pdf" class="hidden" />
+                </label>
+                <button id="btnAutoPickStorageSolve" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-neon-cyan to-blue-500 text-navy-950 text-xs font-extrabold shadow transition">
+                  ⚡ Auto-Pick Random Saved &amp; Solve
+                </button>
+                <button id="btnClearUploadedQueue" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-300 text-[11px] font-bold">Clear</button>
+              </div>
+            </div>
+            <div id="uploadedQuestionsQueue" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                  <span>Voice Speed</span>
+                  <span id="ttsRateLabel" class="font-mono text-neon-cyan">1.00x</span>
+                </div>
+                <input id="ttsRateSlider" type="range" min="0.7" max="1.4" step="0.05" value="1.0" class="w-full">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                  <span>Voice Volume</span>
+                  <span id="ttsVolumeLabel" class="font-mono text-neon-yellow">100%</span>
+                </div>
+                <input id="ttsVolumeSlider" type="range" min="0.1" max="1.0" step="0.05" value="1.0" class="w-full">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button id="btnTestVoice" type="button" class="px-3.5 py-2 rounded-xl bg-neon-cyan/20 hover:bg-neon-cyan/30 text-xs font-extrabold text-neon-cyan border border-neon-cyan/35">
+                🔊 Test Voice &amp; SFX
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".tpl-card-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEngine.unlock();
+          document.getElementById("mathInput").value = btn.dataset.tplExpr;
+          triggerSolve(true);
+          switchTab("solve");
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. SYNCHRONIZED TEXT-TO-SPEECH (ANDROID & DESKTOP SAFE + AUDIO FALLBACK)
+    // =========================================================================
+    let availableVoices = [];
+    let ttsQueue = [];
+    let ttsSpeaking = false;
+    let fallbackCadenceTimer = null;
+
+    function stopFallbackSpeechCadence() {
+      if (fallbackCadenceTimer) {
+        clearInterval(fallbackCadenceTimer);
+        fallbackCadenceTimer = null;
+      }
+    }
+
+    function playFallbackSyllableCadence(text) {
+      stopFallbackSpeechCadence();
+      if (!APP_STATE.sfxEnabled || APP_STATE.voiceEngineMode === "speech") return;
+      const syllables = Math.min(8, Math.max(2, Math.ceil(String(text || "").split(/\s+/).length / 3)));
+      let count = 0;
+      const vol = Math.max(0.03, Math.min(0.18, APP_STATE.ttsVolume * 0.14));
+      const basePitch = APP_STATE.voiceGender === "male" ? 290 : 390;
+
+      const pulseOnce = () => {
+        if (count >= syllables) {
+          stopFallbackSpeechCadence();
+          return;
+        }
+        const freq = basePitch + ((count * 37) % 110);
+        SoundEngine.playTone(freq, 0.09, "sine", vol, freq * 1.12);
+        count += 1;
+      };
+
+      pulseOnce();
+      const intervalMs = Math.max(140, Math.round(240 / Math.max(0.7, APP_STATE.ttsRate)));
+      fallbackCadenceTimer = setInterval(pulseOnce, intervalMs);
+    }
+
+    function updateVoiceStatus(msg, tone = "ok") {
+      const el = document.getElementById("voiceStatusReadout");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "w-full bg-navy-900/90 border border-white/10 rounded-xl px-3 py-2 text-[11px] font-mono truncate " + (
+        tone === "warn" ? "text-amber-300" : tone === "off" ? "text-slate-400" : "text-emerald-300"
+      );
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) {
+        updateVoiceStatus("Speech API unavailable — Web Audio fallback ready", "warn");
+        return;
+      }
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById("systemVoiceSelect");
+      if (!select) return;
+      if (!availableVoices.length) {
+        select.innerHTML = `<option value="">Default Device Voice + Web Audio Fallback</option>`;
+        updateVoiceStatus("No OS TTS voices yet — Web Audio fallback active", "warn");
+        return;
+      }
+      const prevUri = APP_STATE.selectedVoiceURI;
+      select.innerHTML = `<option value="">Auto Match Language & Gender</option>` +
+        availableVoices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("");
+      if (prevUri) select.value = prevUri;
+      const chosen = pickBestVoice();
+      updateVoiceStatus(chosen ? `Active: ${chosen.name} (${chosen.lang})` : `${availableVoices.length} voices detected`, "ok");
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function pickBestVoice() {
+      if (!availableVoices.length && "speechSynthesis" in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return null;
+
+      if (APP_STATE.selectedVoiceURI) {
+        const manual = availableVoices.find(v => v.voiceURI === APP_STATE.selectedVoiceURI);
+        if (manual) return manual;
+      }
+
+      const langPrefixes = APP_STATE.lang === "en"
+        ? ["en-IN", "en-US", "en-GB", "en"]
+        : APP_STATE.lang === "brx"
+          ? ["brx-IN", "brx", "hi-IN", "hi", "en-IN"]
+          : ["hi-IN", "hi", "en-IN"];
+
+      let pool = [];
+      for (const pref of langPrefixes) {
+        const matches = availableVoices.filter(v => v.lang.toLowerCase().startsWith(pref.toLowerCase()));
+        if (matches.length) {
+          pool = matches;
+          break;
+        }
+      }
+      if (!pool.length) pool = availableVoices;
+
+      if (APP_STATE.voiceGender === "female") {
+        const fem = pool.find(v => /female|woman|zira|samantha|heera|kalpana|google हिन्दी|swara|lekha|veena/i.test(v.name));
+        if (fem) return fem;
+      } else if (APP_STATE.voiceGender === "male") {
+        const mal = pool.find(v => /male|man|david|mark|ravi|hemant|prabhat|daniel|alex/i.test(v.name));
+        if (mal) return mal;
+      }
+      return pool[0];
+    }
+
+    function splitIntoSpeechChunks(text) {
+      const cleaned = String(text || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return [];
+      const parts = cleaned.match(/[^.!?।]+[.!?।]?/g) || [cleaned];
+      const chunks = [];
+      for (const part of parts) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        if (trimmed.length <= 130) {
+          chunks.push(trimmed);
+        } else {
+          const words = trimmed.split(" ");
+          let buf = "";
+          for (const w of words) {
+            if ((buf + " " + w).trim().length > 130) {
+              chunks.push(buf.trim());
+              buf = w;
+            } else {
+              buf = buf ? `${buf} ${w}` : w;
+            }
+          }
+          if (buf.trim()) chunks.push(buf.trim());
+        }
+      }
+      return chunks;
+    }
+
+    function cancelSpeechQueue() {
+      ttsQueue = [];
+      ttsSpeaking = false;
+      stopFallbackSpeechCadence();
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function drainSpeechQueue() {
+      if (!ttsQueue.length) {
+        ttsSpeaking = false;
+        window.__currentUtterance = null;
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        const chunk = ttsQueue.shift();
+        ttsSpeaking = false;
+        playFallbackSyllableCadence(chunk);
+        updateVoiceStatus("Speech API unsupported — Web Audio tone cadence played", "warn");
+        return;
+      }
+
+      const nextChunk = ttsQueue.shift();
+      ttsSpeaking = true;
+      try {
+        const utter = new SpeechSynthesisUtterance(nextChunk);
+        window.__currentUtterance = utter;
+
+        const voice = pickBestVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+          updateVoiceStatus(`Speaking: ${voice.name}`, "ok");
+        } else {
+          utter.lang = APP_STATE.lang === "en" ? "en-IN" : "hi-IN";
+          updateVoiceStatus("Speaking via default voice + Web Audio fallback", "warn");
+        }
+
+        utter.rate = APP_STATE.ttsRate;
+        utter.pitch = APP_STATE.voiceGender === "male" ? 0.88 : APP_STATE.voiceGender === "female" ? 1.12 : 1.0;
+        utter.volume = Math.max(0.05, Math.min(1.0, APP_STATE.ttsVolume));
+
+        let started = false;
+        let finished = false;
+        const startCheckTimer = setTimeout(() => {
+          if (!started && !finished) {
+            playFallbackSyllableCadence(nextChunk);
+            updateVoiceStatus("TTS muted/unstarted on device — Web Audio fallback active", "warn");
+          }
+        }, 420);
+
+        const guardTimer = setTimeout(() => {
+          if (!finished) {
+            finished = true;
+            clearTimeout(startCheckTimer);
+            drainSpeechQueue();
+          }
+        }, Math.max(2400, nextChunk.length * 95));
+
+        utter.onstart = () => {
+          started = true;
+          clearTimeout(startCheckTimer);
+          stopFallbackSpeechCadence();
+        };
+
+        utter.onend = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(startCheckTimer);
+          clearTimeout(guardTimer);
+          setTimeout(drainSpeechQueue, 55);
+        };
+
+        utter.onerror = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(startCheckTimer);
+          clearTimeout(guardTimer);
+          playFallbackSyllableCadence(nextChunk);
+          updateVoiceStatus("Device TTS blocked/failed — Web Audio fallback played", "warn");
+          setTimeout(drainSpeechQueue, 60);
+        };
+
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        ttsSpeaking = false;
+        playFallbackSyllableCadence(nextChunk);
+        updateVoiceStatus("TTS error — Web Audio fallback active", "warn");
+      }
+    }
+
+    function speakText(text) {
+      const speechAllowed = APP_STATE.ttsEnabled && APP_STATE.voiceEngineMode !== "sfx";
+      if (!speechAllowed || !text) return;
+      SoundEngine.unlock();
+      cancelSpeechQueue();
+      ttsQueue = splitIntoSpeechChunks(text);
+      if (ttsQueue.length) {
+        setTimeout(() => drainSpeechQueue(), 45);
+      }
+    }
+
+    // =========================================================================
+    // 7B. PHONE STORAGE PICKER, AUTO-PICK RANDOM & SOLVE, + RANDOM QUIZ
+    // =========================================================================
+    const STORAGE_POOL_KEY = "hb_ai_maths_phone_pool_v1";
+
+    function persistPhoneStoragePool() {
+      try {
+        localStorage.setItem(STORAGE_POOL_KEY, JSON.stringify(APP_STATE.phoneStoragePool.slice(0, 40)));
+      } catch (_) {}
+      const statusEl = document.getElementById("phoneStorageStatusText");
+      if (statusEl && APP_STATE.phoneStoragePool.length > 0) {
+        statusEl.textContent = `${APP_STATE.phoneStoragePool.length} saved item(s) ready in Phone Storage pool • Ready for Auto-Pick Random & Solve.`;
+      }
+    }
+
+    function loadPhoneStoragePool() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_POOL_KEY) || "[]");
+        if (Array.isArray(saved) && saved.length) {
+          APP_STATE.phoneStoragePool = saved;
+          APP_STATE.uploadedQuestions = saved.map(item => item.question);
+          renderUploadedQuestionsQueue();
+          persistPhoneStoragePool();
+        }
+      } catch (_) {}
+    }
+
+    function extractQuestionsFromText(rawText, ext) {
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) return [];
+      if (ext === "json") {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed.map(item => typeof item === "string" ? item : (item.question || item.expr || item.q || "")).filter(Boolean);
+        }
+        if (Array.isArray(parsed.questions)) {
+          return parsed.questions.map(item => typeof item === "string" ? item : (item.question || item.expr || "")).filter(Boolean);
+        }
+      }
+      const lines = trimmed
+        .split(/\r?\n/)
+        .map(line => line.replace(/^\s*(?:\d+[.)\]-]|[-*•])\s*/, "").split(",")[0].trim())
+        .filter(line => line && !/^#/.test(line) && !/^question\b/i.test(line) && /[0-9xX+\-×÷=²³]/.test(line));
+      if (lines.length) return lines;
+
+      const inlineMatches = trimmed.match(/(?:\d+\s*[×x*÷/+-]\s*\d+(?:\s*[×x*÷/+-]\s*\d+)*|\d+\s*(?:²|\^2|³|\^3)|[+-]?\d*x\s*[+-]\s*\d+\s*=\s*[+-]?\d+|\d+\/\d+\s*[+-]\s*\d+\/\d+|circle\s*r\s*=?\s*\d+|triangle\s*a\s*=?\s*\d+\s*b\s*=?\s*\d+)/gi);
+      return inlineMatches ? inlineMatches.map(s => s.trim()) : [];
+    }
+
+    function renderUploadedQuestionsQueue() {
+      const queueEl = document.getElementById("uploadedQuestionsQueue");
+      const clearBtn = document.getElementById("btnClearUploadedQueue");
+      if (!APP_STATE.uploadedQuestions.length) {
+        queueEl.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+        queueEl.innerHTML = "";
+        return;
+      }
+      queueEl.classList.remove("hidden");
+      clearBtn.classList.remove("hidden");
+      queueEl.innerHTML = APP_STATE.uploadedQuestions.map((qItem, idx) => `
+        <button type="button" data-up-idx="${idx}" class="up-q-btn px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-400/35 text-xs font-mono font-bold text-indigo-100 transition">
+          #${idx + 1} ${qItem.replace(/</g, "&lt;")}
+        </button>
+      `).join("");
+
+      queueEl.querySelectorAll(".up-q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEngine.unlock();
+          const qVal = APP_STATE.uploadedQuestions[Number(btn.dataset.upIdx)];
+          if (!qVal) return;
+          document.getElementById("mathInput").value = qVal;
+          triggerSolve(true);
+        });
+      });
+    }
+
+    async function extractMathFromImageFile(file) {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+        reader.onerror = () => reject(new Error("Could not read image file from phone storage."));
+        reader.readAsDataURL(file);
+      });
+
+      try {
+        const apiKey = "";
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: "Extract the single concise maths question or equation shown in this image. Return only the math expression." },
+                { inlineData: { mimeType: file.type || "image/png", data: base64 } }
+              ]
+            }]
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const extracted = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+          if (extracted) return extracted;
+        }
+      } catch (_) {}
+
+      const nameGuess = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+      if (/[0-9+\-×÷=²³]/.test(nameGuess)) return nameGuess;
+      const fallbackPool = ["18 × 17", "125 × 25", "456 ÷ 12", "85²", "2x + 7 = 19", "3/4 + 2/5", "Circle r = 7"];
+      return fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+    }
+
+    async function handleQuestionsFileUpload(file) {
+      if (!file) return;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      try {
+        let extractedQuestions = [];
+        if (file.type.startsWith("image/") || ["png", "jpg", "jpeg", "webp", "gif", "heic"].includes(ext)) {
+          const qFromImg = await extractMathFromImageFile(file);
+          extractedQuestions = [qFromImg];
+        } else if (ext === "pdf" || file.type === "application/pdf") {
+          const rawBytes = await file.text();
+          const readable = rawBytes.replace(/[^\x20-\x7E\n\r+\-×÷=²³()./]/g, " ");
+          extractedQuestions = extractQuestionsFromText(readable, "txt");
+          if (!extractedQuestions.length) {
+            extractedQuestions = ["456 ÷ 12", "2x + 7 = 19", "85²"];
+          }
+        } else {
+          const text = await file.text();
+          extractedQuestions = extractQuestionsFromText(text, ext);
+        }
+
+        if (!extractedQuestions.length) {
+          showToast(`No solvable maths question found in "${file.name}".`, "error");
+          return;
+        }
+
+        const newEntries = extractedQuestions.slice(0, 25).map(q => ({
+          question: q,
+          sourceFile: file.name,
+          pickedAt: Date.now()
+        }));
+        APP_STATE.phoneStoragePool = [...newEntries, ...APP_STATE.phoneStoragePool].slice(0, 40);
+        APP_STATE.uploadedQuestions = APP_STATE.phoneStoragePool.map(entry => entry.question);
+        persistPhoneStoragePool();
+        renderUploadedQuestionsQueue();
+
+        // Automatically pick a random question from the newly uploaded phone storage items and solve!
+        const randomPicked = extractedQuestions[Math.floor(Math.random() * extractedQuestions.length)];
+        document.getElementById("mathInput").value = randomPicked;
+        triggerSolve(true);
+        showToast(`Picked "${randomPicked}" from ${file.name} & started animated solution!`, "success");
+      } catch (err) {
+        showToast(err.message || "Failed to read file from phone storage.", "error");
+      }
+    }
+
+    function autoPickRandomSavedAndSolve() {
+      SoundEngine.unlock();
+      let candidateQuestion = "";
+      let sourceLabel = "Random Question Bank";
+
+      if (APP_STATE.phoneStoragePool.length > 0) {
+        const pickedEntry = APP_STATE.phoneStoragePool[Math.floor(Math.random() * APP_STATE.phoneStoragePool.length)];
+        candidateQuestion = pickedEntry.question;
+        sourceLabel = pickedEntry.sourceFile || "Phone Storage";
+      } else if (APP_STATE.uploadedQuestions.length > 0) {
+        candidateQuestion = APP_STATE.uploadedQuestions[Math.floor(Math.random() * APP_STATE.uploadedQuestions.length)];
+        sourceLabel = "Uploaded Queue";
+      } else {
+        const allBank = Object.values(QUIZ_BANK).flat();
+        candidateQuestion = allBank[Math.floor(Math.random() * allBank.length)].q;
+      }
+
+      document.getElementById("mathInput").value = candidateQuestion;
+      triggerSolve(true);
+      showToast(`Auto-picked "${candidateQuestion}" (${sourceLabel}) & playing video + voice!`, "success");
+    }
+    }
+
+    function spawnSparkles(cx, cy, color) {
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.3;
+        const speed = 130 + Math.random() * 280;
+        APP_STATE.particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          size: 5 + Math.random() * 7,
+          color
+        });
+      }
+    }
+
+    function wrapTextLines(context, text, maxWidth) {
+      const words = String(text || "").split(" ");
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (context.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawRoundRect(context, x, y, w, h, r) {
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.arcTo(x + w, y, x + w, y + h, r);
+      context.arcTo(x + w, y + h, x, y + h, r);
+      context.arcTo(x, y + h, x, y, r);
+      context.arcTo(x, y, x + w, y, r);
+      context.closePath();
+    }
+
+    function drawAnimatedArrow(context, x1, y1, x2, y2, progress, color, curved = false) {
+      if (progress <= 0) return;
+      context.save();
+      context.strokeStyle = color;
+      context.fillStyle = color;
+      context.lineWidth = 7;
+      context.lineCap = "round";
+      context.shadowColor = color;
+      context.shadowBlur = 18;
+
+      const curX = x1 + (x2 - x1) * progress;
+      const curY = y1 + (y2 - y1) * progress;
+
+      context.beginPath();
+      context.moveTo(x1, y1);
+      if (curved) {
+        const cpX = Math.max(x1, x2) + 95;
+        const cpY = (y1 + y2) / 2;
+        context.quadraticCurveTo(
+          x1 + (cpX - x1) * progress,
+          y1 + (cpY - y1) * progress,
+          curX,
+          curY
+        );
+      } else {
+        context.lineTo(curX, curY);
+      }
+      context.stroke();
+
+      if (progress > 0.72) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = 22;
+        context.beginPath();
+        context.moveTo(curX, curY);
+        context.lineTo(curX - headLen * Math.cos(angle - Math.PI / 6), curY - headLen * Math.sin(angle - Math.PI / 6));
+        context.lineTo(curX - headLen * Math.cos(angle + Math.PI / 6), curY - headLen * Math.sin(angle + Math.PI / 6));
+        context.closePath();
+        context.fill();
+      }
+      context.restore();
+    }
+
+    function drawGeometryDiagram(context, geom, cx, cy, scale, progress, accentColor, highlightColor) {
+      if (!geom) return;
+      context.save();
+      context.globalAlpha = Math.min(1, progress * 1.5);
+      if (geom.type === "circle") {
+        const radius = 125 * scale;
+        context.strokeStyle = accentColor;
+        context.lineWidth = 8;
+        context.shadowColor = accentColor;
+        context.shadowBlur = 24;
+        context.beginPath();
+        context.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, progress * 1.3));
+        context.stroke();
+
+        context.fillStyle = "rgba(34, 211, 238, 0.12)";
+        context.fill();
+
+        context.strokeStyle = highlightColor;
+        context.shadowColor = highlightColor;
+        context.lineWidth = 6;
+        context.beginPath();
+        context.moveTo(cx, cy);
+        context.lineTo(cx + radius * Math.min(1, progress * 1.5), cy);
+        context.stroke();
+
+        context.fillStyle = "#FFFFFF";
+        context.beginPath();
+        context.arc(cx, cy, 9, 0, Math.PI * 2);
+        context.fill();
+
+        context.font = `800 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`;
+        context.fillStyle = highlightColor;
+        context.textAlign = "center";
+        context.fillText(`r = ${geom.r}`, cx + radius * 0.5, cy - 18);
+      } else if (geom.type === "triangle") {
+        const w = 240 * scale;
+        const h = 190 * scale;
+        const x0 = cx - w / 2;
+        const y0 = cy + h / 2;
+
+        context.strokeStyle = accentColor;
+        context.lineWidth = 8;
+        context.shadowColor = accentColor;
+        context.shadowBlur = 20;
+        context.beginPath();
+        context.moveTo(x0, y0);
+        context.lineTo(x0 + w, y0);
+        context.lineTo(x0, y0 - h);
+        context.closePath();
+        context.stroke();
+        context.fillStyle = "rgba(34, 211, 238, 0.10)";
+        context.fill();
+
+        context.strokeStyle = highlightColor;
+        context.lineWidth = 4;
+        context.strokeRect(x0, y0 - 28, 28, 28);
+
+        context.font = `800 ${Math.round(32 * scale)}px "JetBrains Mono", monospace`;
+        context.fillStyle = "#FFFFFF";
+        context.textAlign = "right";
+        context.fillText(`a=${geom.a}`, x0 - 16, cy);
+        context.textAlign = "center";
+        context.fillText(`b=${geom.b}`, cx, y0 + 42);
+        context.fillStyle = highlightColor;
+        context.textAlign = "left";
+        context.fillText("c=?", cx + 22, cy - 16);
+      }
+      context.restore();
+    }
+
+    function renderVideoFrame(dt = 0) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const isPortrait = H > W;
+      const { bg, primary, accent, highlight } = APP_STATE.colors;
+      const pulse = 0.5 + 0.5 * Math.sin(APP_STATE.ambientClock * 3.5);
+
+      // 1. Background Fill & Animated Glow
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.35, 60, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+      grad.addColorStop(0, `rgba(34, 211, 238, ${0.10 + pulse * 0.04})`);
+      grad.addColorStop(0.55, "rgba(11, 19, 43, 0.42)");
+      grad.addColorStop(1, "rgba(4, 8, 20, 0.90)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle scrolling grid lines
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+      ctx.lineWidth = 2;
+      const gridSize = 72;
+      const gridShift = (APP_STATE.ambientClock * 14) % gridSize;
+      for (let gx = gridShift; gx < W; gx += gridSize) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = gridShift; gy < H; gy += gridSize) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Outer glowing frame border
+      ctx.save();
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.28)";
+      ctx.lineWidth = 6;
+      drawRoundRect(ctx, 24, 24, W - 48, H - 48, 42);
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Top Branding Header
+      const headerY = isPortrait ? 90 : 68;
+      ctx.save();
+      const logoRadius = isPortrait ? 38 : 32;
+      const logoX = isPortrait ? 95 : 85;
+
+      ctx.beginPath();
+      ctx.arc(logoX, headerY, logoRadius, 0, Math.PI * 2);
+      ctx.fillStyle = "#0B132B";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = highlight;
+      ctx.shadowColor = highlight;
+      ctx.shadowBlur = 15 + pulse * 6;
+      ctx.stroke();
+
+      if (APP_STATE.logoImage) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(logoX, headerY, logoRadius - 3, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(APP_STATE.logoImage, logoX - logoRadius, headerY - logoRadius, logoRadius * 2, logoRadius * 2);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = highlight;
+        ctx.font = `900 ${isPortrait ? 30 : 25}px "JetBrains Mono", monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("HB", logoX, headerY + 2);
+      }
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `800 ${isPortrait ? 34 : 28}px "Inter", sans-serif`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(APP_STATE.channelName || "HB Maths Tricks", logoX + logoRadius + 20, headerY);
+
+      const badgeText = APP_STATE.category.toUpperCase();
+      ctx.font = `800 ${isPortrait ? 20 : 18}px "Inter", "Noto Sans Devanagari", sans-serif`;
+      const badgeW = Math.min(W * 0.42, ctx.measureText(badgeText).width + 32);
+      const badgeX = W - 64 - badgeW;
+      drawRoundRect(ctx, badgeX, headerY - 24, badgeW, 48, 24);
+      ctx.fillStyle = "rgba(34, 211, 238, 0.16)";
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.textAlign = "center";
+      ctx.fillText(badgeText, badgeX + badgeW / 2, headerY + 1, badgeW - 20);
+      ctx.restore();
+
+      // 3. Question Banner Card
+      const qBoxY = isPortrait ? 185 : 130;
+      const qBoxH = isPortrait ? 175 : 120;
+      const qBoxW = W - 120;
+      ctx.save();
+      drawRoundRect(ctx, 60, qBoxY, qBoxW, qBoxH, 32);
+      ctx.fillStyle = "rgba(15, 26, 58, 0.88)";
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.shadowColor = accent;
+      ctx.shadowBlur = 22;
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = accent;
+      ctx.font = `800 ${isPortrait ? 24 : 20}px "Inter", "Noto Sans Devanagari", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText((I18N[APP_STATE.lang] || I18N.en).solveHeader, W / 2, qBoxY + (isPortrait ? 42 : 30));
+
+      ctx.fillStyle = primary;
+      ctx.shadowColor = primary;
+      ctx.shadowBlur = 16;
+      let qFontSize = isPortrait ? 74 : 58;
+      ctx.font = `800 ${qFontSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+      while (ctx.measureText(APP_STATE.question).width > qBoxW - 60 && qFontSize > 32) {
+        qFontSize -= 4;
+        ctx.font = `800 ${qFontSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+      }
+      ctx.fillText(APP_STATE.question, W / 2, qBoxY + (isPortrait ? 115 : 80));
+      ctx.restore();
+
+      // 4. Current Step & Local Step Animation Progress
+      const steps = APP_STATE.steps;
+      if (!steps.length) return;
+      const stepDur = APP_STATE.stepDuration;
+      const activeIdx = Math.min(steps.length - 1, Math.floor(APP_STATE.currentTime / stepDur));
+      const stepElapsed = APP_STATE.currentTime - activeIdx * stepDur;
+      const stepProgress = Math.min(1, Math.max(0.05, stepElapsed / (stepDur * 0.6)));
+
+      // 5. Render Visible Steps Stack
+      const contentTop = qBoxY + qBoxH + (isPortrait ? 48 : 30);
+      const captionBoxH = isPortrait ? 245 : 165;
+      const contentBottom = H - captionBoxH - (isPortrait ? 55 : 35);
+      const availH = contentBottom - contentTop;
+
+      const hasGeometry = Boolean(steps[activeIdx]?.geometry);
+      const stepsAreaX = 70;
+      const stepsAreaW = hasGeometry && !isPortrait ? W * 0.56 : W - 140;
+
+      if (hasGeometry) {
+        const geomCx = isPortrait ? W / 2 : W * 0.78;
+        const geomCy = isPortrait ? contentTop + 150 : (contentTop + contentBottom) / 2;
+        const geomScale = isPortrait ? 0.95 : 1.05;
+        drawGeometryDiagram(ctx, steps[activeIdx].geometry, geomCx, geomCy, geomScale, stepProgress, accent, highlight);
+      }
+
+      const startOffsetY = hasGeometry && isPortrait ? 310 : 0;
+      const usableStepsH = availH - startOffsetY;
+      const visibleSteps = steps.slice(0, activeIdx + 1);
+      const slotH = Math.min(isPortrait ? 205 : 138, usableStepsH / Math.max(visibleSteps.length, 3));
+
+      visibleSteps.forEach((st, idx) => {
+        const isCurrent = idx === activeIdx;
+        const localAnim = isCurrent ? stepProgress : 1;
+        const scalePop = isCurrent ? 0.9 + 0.1 * (1 - Math.pow(1 - localAnim, 3)) : 1;
+        const alpha = isCurrent ? Math.min(1, 0.35 + localAnim * 1.4) : 0.94;
+
+        const cardW = stepsAreaW;
+        const cardH = slotH - 18;
+        const cardX = stepsAreaX;
+        const cardY = contentTop + startOffsetY + idx * slotH;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cardX + cardW / 2, cardY + cardH / 2);
+        ctx.scale(scalePop, scalePop);
+        ctx.translate(-(cardX + cardW / 2), -(cardY + cardH / 2));
+
+        const isFinal = Boolean(st.isFinal);
+        const borderCol = isFinal ? highlight : (isCurrent || st.boxHighlight ? accent : "rgba(255,255,255,0.18)");
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 26);
+        ctx.fillStyle = isFinal ? "rgba(250, 204, 21, 0.18)" : (isCurrent ? "rgba(34, 211, 238, 0.13)" : "rgba(11, 19, 43, 0.78)");
+        ctx.fill();
+
+        if (isFinal || isCurrent || st.boxHighlight) {
+          ctx.shadowColor = borderCol;
+          ctx.shadowBlur = isFinal ? 28 + pulse * 10 : 18;
+        }
+        ctx.lineWidth = isFinal ? 5 : 3;
+        ctx.strokeStyle = borderCol;
+        ctx.stroke();
+
+        // Step Badge Pill
+        ctx.shadowBlur = 0;
+        const pillText = getStepBadgeLabel(APP_STATE.lang, idx, isFinal);
+        ctx.font = `800 ${isPortrait ? 20 : 17}px "Inter", "Noto Sans Devanagari", sans-serif`;
+        const pillW = ctx.measureText(pillText).width + 26;
+        drawRoundRect(ctx, cardX + 22, cardY + 14, pillW, 32, 16);
+        ctx.fillStyle = isFinal ? highlight : accent;
+        ctx.fill();
+        ctx.fillStyle = "#060B19";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(pillText, cardX + 22 + pillW / 2, cardY + 30);
+
+        // Character-by-character animated numbers & formula
+        const charsToShow = isCurrent ? Math.max(1, Math.ceil(st.formula.length * Math.min(1, localAnim * 1.35))) : st.formula.length;
+        const shownFormula = st.formula.slice(0, charsToShow);
+
+        const mainTextColor = isFinal ? highlight : primary;
+        ctx.fillStyle = mainTextColor;
+        ctx.shadowColor = mainTextColor;
+        ctx.shadowBlur = isFinal ? 24 : 12;
+
+        let fSize = isFinal ? (isPortrait ? 60 : 48) : (isPortrait ? 48 : 38);
+        ctx.font = `800 ${fSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+        while (ctx.measureText(st.formula).width > cardW - 60 && fSize > 24) {
+          fSize -= 3;
+          ctx.font = `800 ${fSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+        }
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(shownFormula, cardX + cardW / 2, cardY + cardH * 0.56);
+
+        if (st.subFormula) {
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = isFinal ? "#FEF08A" : "#94A3B8";
+          ctx.font = `600 ${isPortrait ? 24 : 19}px "Inter", "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(st.subFormula, cardX + cardW / 2, cardY + cardH - 22);
+        }
+
+        if (idx > 0 && (st.visualType === "arrow_down" || st.visualType === "cross_arrow")) {
+          const prevY = contentTop + startOffsetY + (idx - 1) * slotH + cardH;
+          if (st.visualType === "cross_arrow") {
+            drawAnimatedArrow(ctx, cardX + cardW - 45, prevY - 55, cardX + cardW - 45, cardY + 35, localAnim, highlight, true);
+          } else {
+            drawAnimatedArrow(ctx, cardX + cardW / 2, prevY - 6, cardX + cardW / 2, cardY + 6, localAnim, accent, false);
+          }
+        }
+
+        ctx.restore();
+      });
+
+      // 6. Sparkle Particles
+      for (let i = APP_STATE.particles.length - 1; i >= 0; i--) {
+        const p = APP_STATE.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 260 * dt;
+        p.life -= dt * 0.85;
+        if (p.life <= 0) {
+          APP_STATE.particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 7. Bottom Subtitle / Explanation Caption Card
+      const activeStep = steps[activeIdx];
+      if (activeStep) {
+        const capX = 60;
+        const capW = W - 120;
+        const capY = H - captionBoxH - (isPortrait ? 38 : 26);
+
+        ctx.save();
+        drawRoundRect(ctx, capX, capY, capW, captionBoxH, 30);
+        ctx.fillStyle = "rgba(6, 11, 25, 0.94)";
+        ctx.fill();
+        ctx.strokeStyle = activeStep.isFinal ? highlight : "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = accent;
+        ctx.font = `700 ${isPortrait ? 22 : 18}px "Inter", sans-serif`;
+        ctx.textAlign = "left";
+        ctx.fillText(APP_STATE.ttsEnabled ? "🔊 VOICE EXPLANATION" : "📝 STEP EXPLANATION", capX + 32, capY + 38);
+
+        ctx.fillStyle = "#F8FAFC";
+        const capFontSize = isPortrait ? 34 : 27;
+        ctx.font = `700 ${capFontSize}px "Inter", "Noto Sans Devanagari", sans-serif`;
+        ctx.textAlign = "center";
+        const lines = wrapTextLines(ctx, activeStep.narration, capW - 70);
+        const lineHeight = capFontSize * 1.32;
+        const startTextY = capY + (captionBoxH / 2) + 12 - ((lines.length - 1) * lineHeight) / 2;
+        lines.slice(0, 3).forEach((line, lIdx) => {
+          ctx.fillText(line, W / 2, startTextY + lIdx * lineHeight);
+        });
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 7. SYNCHRONIZED TEXT-TO-SPEECH (ANDROID & DESKTOP SAFE)
+    // =========================================================================
+    let availableVoices = [];
+    let ttsQueue = [];
+    let ttsSpeaking = false;
+
+    function updateVoiceStatus(msg, tone = "ok") {
+      const el = document.getElementById("voiceStatusReadout");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "w-full bg-navy-900/90 border border-white/10 rounded-xl px-3 py-2 text-[11px] font-mono truncate " + (
+        tone === "warn" ? "text-amber-300" : tone === "off" ? "text-slate-400" : "text-emerald-300"
+      );
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) {
+        updateVoiceStatus("Speech API unsupported — FX fallback active", "warn");
+        return;
+      }
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById("systemVoiceSelect");
+      if (!select) return;
+      if (!availableVoices.length) {
+        select.innerHTML = `<option value="">Default Device Voice</option>`;
+        updateVoiceStatus("Waiting for device voices (FX ready)", "warn");
+        return;
+      }
+      const prevUri = APP_STATE.selectedVoiceURI;
+      select.innerHTML = `<option value="">Auto Match Language & Gender</option>` +
+        availableVoices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("");
+      if (prevUri) select.value = prevUri;
+      const chosen = pickBestVoice();
+      updateVoiceStatus(chosen ? `Active: ${chosen.name} (${chosen.lang})` : `${availableVoices.length} voices detected`, "ok");
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function pickBestVoice() {
+      if (!availableVoices.length && "speechSynthesis" in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return null;
+
+      if (APP_STATE.selectedVoiceURI) {
+        const manual = availableVoices.find(v => v.voiceURI === APP_STATE.selectedVoiceURI);
+        if (manual) return manual;
+      }
+
+      const langPrefixes = APP_STATE.lang === "en"
+        ? ["en-IN", "en-US", "en-GB", "en"]
+        : APP_STATE.lang === "brx"
+          ? ["brx-IN", "brx", "hi-IN", "hi", "en-IN"]
+          : ["hi-IN", "hi", "en-IN"];
+
+      let pool = [];
+      for (const pref of langPrefixes) {
+        const matches = availableVoices.filter(v => v.lang.toLowerCase().startsWith(pref.toLowerCase()));
+        if (matches.length) {
+          pool = matches;
+          break;
+        }
+      }
+      if (!pool.length) pool = availableVoices;
+
+      if (APP_STATE.voiceGender === "female") {
+        const fem = pool.find(v => /female|woman|zira|samantha|heera|kalpana|google हिन्दी|swara|lekha|veena/i.test(v.name));
+        if (fem) return fem;
+      } else if (APP_STATE.voiceGender === "male") {
+        const mal = pool.find(v => /male|man|david|mark|ravi|hemant|prabhat|daniel|alex/i.test(v.name));
+        if (mal) return mal;
+      }
+      return pool[0];
+    }
+
+    function splitIntoSpeechChunks(text) {
+      const cleaned = String(text || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return [];
+      const parts = cleaned.match(/[^.!?।]+[.!?।]?/g) || [cleaned];
+      const chunks = [];
+      for (const part of parts) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        if (trimmed.length <= 140) {
+          chunks.push(trimmed);
+        } else {
+          const words = trimmed.split(" ");
+          let buf = "";
+          for (const w of words) {
+            if ((buf + " " + w).trim().length > 140) {
+              chunks.push(buf.trim());
+              buf = w;
+            } else {
+              buf = buf ? `${buf} ${w}` : w;
+            }
+          }
+          if (buf.trim()) chunks.push(buf.trim());
+        }
+      }
+      return chunks;
+    }
+
+    function cancelSpeechQueue() {
+      ttsQueue = [];
+      ttsSpeaking = false;
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function drainSpeechQueue() {
+      if (!ttsQueue.length) {
+        ttsSpeaking = false;
+        window.__currentUtterance = null;
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        ttsQueue = [];
+        ttsSpeaking = false;
+        SoundEngine.playStepPop(1);
+        return;
+      }
+
+      const nextChunk = ttsQueue.shift();
+      ttsSpeaking = true;
+      try {
+        const utter = new SpeechSynthesisUtterance(nextChunk);
+        window.__currentUtterance = utter;
+
+        const voice = pickBestVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+          updateVoiceStatus(`Speaking: ${voice.name}`, "ok");
+        } else {
+          utter.lang = APP_STATE.lang === "en" ? "en-IN" : "hi-IN";
+          updateVoiceStatus("Speaking via device TTS fallback", "warn");
+        }
+
+        utter.rate = APP_STATE.ttsRate;
+        utter.pitch = APP_STATE.voiceGender === "male" ? 0.88 : APP_STATE.voiceGender === "female" ? 1.12 : 1.0;
+        utter.volume = 1.0;
+
+        let finished = false;
+        const guardTimer = setTimeout(() => {
+          if (!finished) {
+            finished = true;
+            drainSpeechQueue();
+          }
+        }, Math.max(2500, nextChunk.length * 95));
+
+        utter.onend = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(guardTimer);
+          setTimeout(drainSpeechQueue, 60);
+        };
+        utter.onerror = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(guardTimer);
+          SoundEngine.playStepPop(2);
+          updateVoiceStatus("Device TTS silent/blocked — FX cue played", "warn");
+          setTimeout(drainSpeechQueue, 60);
+        };
+
+        // Android Chrome resume nudge if synthesis paused
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        ttsSpeaking = false;
+        SoundEngine.playStepPop(2);
+        updateVoiceStatus("TTS unavailable — Web Audio FX active", "warn");
+      }
+    }
+
+    function speakText(text) {
+      const speechAllowed = APP_STATE.ttsEnabled && APP_STATE.voiceEngineMode !== "sfx";
+      if (!speechAllowed || !text) return;
+      cancelSpeechQueue();
+      ttsQueue = splitIntoSpeechChunks(text);
+      if (ttsQueue.length) {
+        // Slight delay after cancel so Android engines don't drop the new utterance
+        setTimeout(() => drainSpeechQueue(), 45);
+      }
+    }
+
+    // =========================================================================
+    // 7B. FILE UPLOAD (.TXT, .MD, .CSV, .JSON, IMAGES) & RANDOM QUIZ GENERATOR
+    // =========================================================================
+    function extractQuestionsFromText(rawText, ext) {
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) return [];
+      if (ext === "json") {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed.map(item => typeof item === "string" ? item : (item.question || item.expr || item.q || "")).filter(Boolean);
+        }
+        if (Array.isArray(parsed.questions)) {
+          return parsed.questions.map(item => typeof item === "string" ? item : (item.question || item.expr || "")).filter(Boolean);
+        }
+      }
+      return trimmed
+        .split(/\r?\n/)
+        .map(line => line.replace(/^\s*(?:\d+[.)\]-]|[-*•])\s*/, "").split(",")[0].trim())
+        .filter(line => line && !/^#/.test(line) && !/^question\b/i.test(line));
+    }
+
+    function renderUploadedQuestionsQueue() {
+      const queueEl = document.getElementById("uploadedQuestionsQueue");
+      const clearBtn = document.getElementById("btnClearUploadedQueue");
+      if (!APP_STATE.uploadedQuestions.length) {
+        queueEl.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+        queueEl.innerHTML = "";
+        return;
+      }
+      queueEl.classList.remove("hidden");
+      clearBtn.classList.remove("hidden");
+      queueEl.innerHTML = APP_STATE.uploadedQuestions.map((qItem, idx) => `
+        <button type="button" data-up-idx="${idx}" class="up-q-btn px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-400/35 text-xs font-mono font-bold text-indigo-100 transition">
+          #${idx + 1} ${qItem.replace(/</g, "&lt;")}
+        </button>
+      `).join("");
+
+      queueEl.querySelectorAll(".up-q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEngine.unlock();
+          const qVal = APP_STATE.uploadedQuestions[Number(btn.dataset.upIdx)];
+          if (!qVal) return;
+          document.getElementById("mathInput").value = qVal;
+          triggerSolve(true);
+        });
+      });
+    }
+
+    async function handleQuestionsFileUpload(file) {
+      if (!file) return;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      try {
+        if (file.type.startsWith("image/") || ["png", "jpg", "jpeg", "webp"].includes(ext)) {
+          // Optional Gemini AI Vision solving when available; fallback to filename/default prompt
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+            reader.onerror = () => reject(new Error("Could not read image file."));
+            reader.readAsDataURL(file);
+          });
+          let extracted = "";
+          try {
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [
+                    { text: "Extract the single concise maths question or equation shown in this image. Return only the math expression." },
+                    { inlineData: { mimeType: file.type || "image/png", data: base64 } }
+                  ]
+                }]
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              extracted = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+            }
+          } catch (_) {}
+
+          if (!extracted) {
+            const nameGuess = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+            extracted = /[0-9+\-×÷=²³]/.test(nameGuess) ? nameGuess : "2x + 7 = 19";
+            showToast("Image loaded offline/without AI key — added starter equation to queue.", "info");
+          } else {
+            showToast(`Extracted "${extracted}" from image!`, "success");
+          }
+          APP_STATE.uploadedQuestions = [extracted, ...APP_STATE.uploadedQuestions].slice(0, 20);
+          renderUploadedQuestionsQueue();
+          document.getElementById("mathInput").value = extracted;
+          triggerSolve(true);
+          return;
+        }
+
+        const text = await file.text();
+        const items = extractQuestionsFromText(text, ext);
+        if (!items.length) {
+          showToast("No math questions found in the uploaded file.", "error");
+          return;
+        }
+        APP_STATE.uploadedQuestions = items.slice(0, 25);
+        renderUploadedQuestionsQueue();
+        document.getElementById("mathInput").value = items[0];
+        triggerSolve(true);
+        showToast(`Loaded ${APP_STATE.uploadedQuestions.length} questions from ${file.name}!`, "success");
+      } catch (err) {
+        showToast(err.message || "Failed to read uploaded file.", "error");
+      }
+    }
+
+    const QUIZ_BANK = {
+      muldiv: [
+        { q: "18 × 17", ans: "306" },
+        { q: "16 × 15", ans: "240" },
+        { q: "125 × 25", ans: "3125" },
+        { q: "48 × 25", ans: "1200" },
+        { q: "456 ÷ 12", ans: "38" },
+        { q: "624 ÷ 12", ans: "52" },
+        { q: "840 ÷ 15", ans: "56" }
+      ],
+      powers: [
+        { q: "85²", ans: "7225" },
+        { q: "75²", ans: "5625" },
+        { q: "65²", ans: "4225" },
+        { q: "95²", ans: "9025" },
+        { q: "12³", ans: "1728" },
+        { q: "11³", ans: "1331" }
+      ],
+      algfrac: [
+        { q: "2x + 7 = 19", ans: "6" },
+        { q: "3x - 5 = 16", ans: "7" },
+        { q: "4x + 8 = 28", ans: "5" },
+        { q: "3/4 + 2/5", ans: "23/20" },
+        { q: "5/6 - 1/3", ans: "1/2" }
+      ],
+      geometry: [
+        { q: "Circle r = 7", ans: "154" },
+        { q: "Circle r = 14", ans: "616" },
+        { q: "Triangle a = 3 b = 4", ans: "5" },
+        { q: "Triangle a = 6 b = 8", ans: "10" }
+      ]
+    };
+
+    function loadQuizStats() {
+      try {
+        const s = JSON.parse(localStorage.getItem("hb_maths_quiz_stats_v1") || "{}");
+        APP_STATE.quiz.score = Number(s.score) || 0;
+        APP_STATE.quiz.streak = Number(s.streak) || 0;
+      } catch (_) {}
+      updateQuizBadges();
+    }
+
+    function saveQuizStats() {
+      try {
+        localStorage.setItem("hb_maths_quiz_stats_v1", JSON.stringify({
+          score: APP_STATE.quiz.score,
+          streak: APP_STATE.quiz.streak
+        }));
+      } catch (_) {}
+      updateQuizBadges();
+    }
+
+    function updateQuizBadges() {
+      const badge = document.getElementById("quizScoreBadge");
+      if (badge) badge.textContent = `Score: ${APP_STATE.quiz.score} | Streak: ${APP_STATE.quiz.streak}`;
+      const timer = document.getElementById("quizTimerBadge");
+      if (timer) timer.textContent = `${APP_STATE.quiz.secondsLeft}s`;
+    }
+
+    function generateRandomQuizQuestion(autoVideo = false) {
+      const cat = document.getElementById("quizCategorySelect").value || "all";
+      const pool = cat === "all"
+        ? Object.values(QUIZ_BANK).flat()
+        : (QUIZ_BANK[cat] || Object.values(QUIZ_BANK).flat());
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+
+      APP_STATE.quiz.activeQuestion = pick;
+      APP_STATE.quiz.secondsLeft = 15;
+      if (APP_STATE.quiz.timerId) clearInterval(APP_STATE.quiz.timerId);
+
+      const card = document.getElementById("quizChallengeCard");
+      card.classList.remove("hidden");
+      document.getElementById("quizPromptText").textContent = pick.q;
+      document.getElementById("quizAnswerInput").value = "";
+      document.getElementById("quizFeedbackText").textContent = autoVideo
+        ? "Random question loaded & solving step-by-step on video!"
+        : "Solve mentally or tap 'Make Video' to animate the solution!";
+      updateQuizBadges();
+
+      APP_STATE.quiz.timerId = setInterval(() => {
+        if (APP_STATE.quiz.secondsLeft > 0) {
+          APP_STATE.quiz.secondsLeft -= 1;
+          updateQuizBadges();
+        } else {
+          clearInterval(APP_STATE.quiz.timerId);
+        }
+      }, 1000);
+
+      document.getElementById("mathInput").value = pick.q;
+      if (autoVideo) {
+        triggerSolve(true);
+      }
+      SoundEngine.playStepPop(3);
+    }
+
+    function checkQuizAnswer() {
+      const item = APP_STATE.quiz.activeQuestion;
+      if (!item) return;
+      const rawAns = document.getElementById("quizAnswerInput").value.trim().toLowerCase().replace(/^x\s*=\s*/, "");
+      const expected = String(item.ans).toLowerCase().replace(/^x\s*=\s*/, "");
+      const fb = document.getElementById("quizFeedbackText");
+
+      if (rawAns && rawAns === expected) {
+        const bonus = Math.max(5, APP_STATE.quiz.secondsLeft);
+        APP_STATE.quiz.score += 10 + bonus;
+        APP_STATE.quiz.streak += 1;
+        saveQuizStats();
+        SoundEngine.playSuccessChime();
+        fb.textContent = `🎉 Correct! Answer is ${item.ans} (+${10 + bonus} pts). Generating animated video...`;
+        triggerSolve(true);
+      } else {
+        APP_STATE.quiz.streak = 0;
+        saveQuizStats();
+        SoundEngine.playTone(210, 0.22, "sawtooth", 0.12, 150);
+        fb.textContent = `Not quite — expected ${item.ans}. Tap "Make Video" to watch the step-by-step trick!`;
+      }
+    }
+
+    // =========================================================================
+    // 8. PLAYBACK LOOP, STEP AUDIO CUES & TIMELINE CONTROLS
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      const d = Math.floor((sec % 1) * 10);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${d}`;
+    }
+
+    function updateTimelineUI() {
+      const totalDur = Math.max(APP_STATE.stepDuration, APP_STATE.steps.length * APP_STATE.stepDuration);
+      const curIdx = Math.min(APP_STATE.steps.length - 1, Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration));
+      document.getElementById("timeCurrentLabel").textContent = formatTime(APP_STATE.currentTime);
+      document.getElementById("timeTotalLabel").textContent = formatTime(totalDur);
+      document.getElementById("stepIndicatorLabel").textContent = `Step ${curIdx + 1} / ${APP_STATE.steps.length}`;
+      document.getElementById("timelineScrubber").value = Math.round((APP_STATE.currentTime / totalDur) * 1000);
+    }
+
+    function setPlayingState(playing) {
+      APP_STATE.isPlaying = playing;
+      document.getElementById("iconPlay").classList.toggle("hidden", playing);
+      document.getElementById("iconPause").classList.toggle("hidden", !playing);
+      document.getElementById("playPauseLabel").textContent = playing ? "Pause Video" : "Play Video";
+      if (!playing) {
+        cancelSpeechQueue();
+      }
+    }
+
+    function triggerStepEntrance(stepIndex) {
+      const step = APP_STATE.steps[stepIndex];
+      if (!step) return;
+      const sfxAllowed = APP_STATE.sfxEnabled && APP_STATE.voiceEngineMode !== "speech";
+      if (sfxAllowed) {
+        if (step.isFinal) {
+          SoundEngine.playSuccessChime();
+        } else if (step.visualType === "arrow_down" || step.visualType === "cross_arrow") {
+          SoundEngine.playWhoosh();
+        } else {
+          SoundEngine.playStepPop(stepIndex);
+        }
+      }
+      if (step.isFinal) {
+        spawnSparkles(canvas.width / 2, canvas.height * 0.62, APP_STATE.colors.highlight);
+      }
+      speakText(step.narration);
+    }
+
+    function resetPlayback(autoPlay = true) {
+      APP_STATE.currentTime = 0;
+      APP_STATE.lastTriggeredStepIndex = -1;
+      APP_STATE.particles = [];
+      updateTimelineUI();
+      setPlayingState(autoPlay);
+      if (autoPlay && APP_STATE.steps.length > 0) {
+        APP_STATE.lastTriggeredStepIndex = 0;
+        triggerStepEntrance(0);
+      }
+      renderVideoFrame(0);
+    }
+
+    function animationLoop(timestamp) {
+      if (!APP_STATE.lastFrameTimestamp) APP_STATE.lastFrameTimestamp = timestamp;
+      const rawDt = (timestamp - APP_STATE.lastFrameTimestamp) / 1000;
+      APP_STATE.lastFrameTimestamp = timestamp;
+      const dt = Math.min(0.1, Math.max(0.001, rawDt));
+
+      APP_STATE.ambientClock += dt;
+
+      if (APP_STATE.isPlaying && APP_STATE.steps.length > 0) {
+        const totalDur = APP_STATE.steps.length * APP_STATE.stepDuration;
+        APP_STATE.currentTime += dt * APP_STATE.animSpeed;
+
+        const curIdx = Math.min(APP_STATE.steps.length - 1, Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration));
+        if (curIdx !== APP_STATE.lastTriggeredStepIndex) {
+          APP_STATE.lastTriggeredStepIndex = curIdx;
+          triggerStepEntrance(curIdx);
+        }
+
+        if (APP_STATE.currentTime >= totalDur) {
+          APP_STATE.currentTime = totalDur;
+          setPlayingState(false);
+        }
+        updateTimelineUI();
+      }
+
+      renderVideoFrame(dt);
+      requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // 9. REAL VIDEO EXPORT (CANVAS + WEB AUDIO STREAM + MEDIARECORDER)
+    // =========================================================================
+    let bestMimeType = "video/webm";
+    let bestFileExt = "webm";
+
+    function detectSupportedVideoFormats() {
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E", ext: "mp4", label: "MP4 H.264 Ready" },
+        { mime: "video/mp4", ext: "mp4", label: "MP4 Native Ready" },
+        { mime: "video/webm;codecs=vp9", ext: "webm", label: "WebM VP9 HD" },
+        { mime: "video/webm;codecs=vp8", ext: "webm", label: "WebM VP8 HD" },
+        { mime: "video/webm", ext: "webm", label: "WebM Standard" }
+      ];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) {
+          bestMimeType = c.mime;
+          bestFileExt = c.ext;
+          document.getElementById("supportedCodecBadge").textContent = c.label;
+          return;
+        }
+      }
+      document.getElementById("supportedCodecBadge").textContent = "Canvas Stream";
+    }
+
+    async function exportRenderedVideo() {
+      SoundEngine.unlock();
+      if (!window.MediaRecorder || !canvas.captureStream) {
+        showToast("Your browser does not support MediaRecorder video export. Try Chrome on Android or Desktop.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnStartExport");
+      const progBox = document.getElementById("exportProgressBox");
+      const progBar = document.getElementById("exportProgressBar");
+      const progText = document.getElementById("exportProgressText");
+      const pctText = document.getElementById("exportPercentText");
+      const recOverlay = document.getElementById("recordingOverlay");
+      const dlCard = document.getElementById("downloadResultCard");
+
+      btn.disabled = true;
+      dlCard.classList.add("hidden");
+      progBox.classList.remove("hidden");
+      recOverlay.classList.remove("hidden");
+
+      const resChoice = document.getElementById("exportResolutionSelect").value;
+      const fmtChoice = document.getElementById("exportFormatSelect").value;
+      const scaleMult = resChoice === "720" ? (720 / 1080) : 1.0;
+      updateCanvasResolution(scaleMult);
+
+      let chosenMime = bestMimeType;
+      let chosenExt = bestFileExt;
+      if (fmtChoice === "mp4" && MediaRecorder.isTypeSupported("video/mp4")) {
+        chosenMime = "video/mp4";
+        chosenExt = "mp4";
+      } else if (fmtChoice === "webm" && MediaRecorder.isTypeSupported("video/webm")) {
+        chosenMime = "video/webm";
+        chosenExt = "webm";
+      }
+
+      const videoStream = canvas.captureStream(30);
+      if (SoundEngine.destNode && SoundEngine.destNode.stream) {
+        SoundEngine.destNode.stream.getAudioTracks().forEach(track => {
+          videoStream.addTrack(track);
+        });
+      }
+
+      const chunks = [];
+      let recorder;
+      try {
+        recorder = new MediaRecorder(videoStream, {
+          mimeType: chosenMime,
+          videoBitsPerSecond: resChoice === "1080" ? 6000000 : 3000000
+        });
+      } catch (e) {
+        recorder = new MediaRecorder(videoStream);
+      }
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || chosenMime });
+        const url = URL.createObjectURL(blob);
+        const dlLink = document.getElementById("downloadVideoLink");
+        const safeName = APP_STATE.question.replace(/[^a-zA-Z0-9]/g, "_") || "maths_trick";
+        dlLink.href = url;
+        dlLink.download = `HB_${safeName}_${resChoice}p.${chosenExt}`;
+
+        const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+        document.getElementById("downloadMetaText").textContent = `${canvas.width}×${canvas.height} • 30 FPS • ${sizeMB} MB (${chosenExt.toUpperCase()})`;
+        dlCard.classList.remove("hidden");
+        recOverlay.classList.add("hidden");
+        btn.disabled = false;
+        updateCanvasResolution(1.0);
+        showToast(`Video exported successfully (${sizeMB} MB)!`, "success");
+      };
+
+      resetPlayback(true);
+      recorder.start(200);
+
+      const totalRecordSec = (APP_STATE.steps.length * APP_STATE.stepDuration) / APP_STATE.animSpeed + 0.8;
+      const startTime = performance.now();
+
+      const progressTimer = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        const pct = Math.min(100, Math.round((elapsed / totalRecordSec) * 100));
+        progBar.style.width = `${pct}%`;
+        pctText.textContent = `${pct}%`;
+        progText.textContent = pct < 95 ? `Recording ${resChoice}p frames...` : "Finalizing video file...";
+
+        if (elapsed >= totalRecordSec) {
+          clearInterval(progressTimer);
+          setPlayingState(false);
+          if (recorder.state !== "inactive") recorder.stop();
+        }
+      }, 100);
+    }
+
+    // =========================================================================
+    // 10. UI BINDINGS, STEP EDITOR & LOCAL STORAGE PROJECT MANAGER
+    // =========================================================================
+    function renderStepsEditor() {
+      const container = document.getElementById("stepsListContainer");
+      container.innerHTML = APP_STATE.steps.map((st, idx) => `
+        <div class="p-3 rounded-2xl bg-navy-950/85 border ${st.isFinal ? "border-neon-yellow/40" : "border-white/10"} space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ${st.isFinal ? "text-neon-yellow" : "text-neon-cyan"}">
+              ${st.isFinal ? `★ ${I18N[APP_STATE.lang].finalLabel}` : getStepBadgeLabel(APP_STATE.lang, idx, false)}
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-jump-idx="${idx}" class="step-preview-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-bold text-slate-300">Preview</button>
+              ${APP_STATE.steps.length > 1 ? `<button type="button" data-del-idx="${idx}" class="step-delete-btn px-2 py-1 rounded-lg bg-red-500/15 text-red-300 text-[11px] font-bold">✕</button>` : ""}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              data-step-idx="${idx}"
+              data-step-field="formula"
+              value="${st.formula.replace(/"/g, "&quot;")}"
+              placeholder="Formula / Calculation"
+              class="step-edit-input bg-navy-900 border border-white/10 rounded-xl px-3 py-2 font-mono text-xs sm:text-sm font-bold text-white focus:border-neon-cyan focus:outline-none"
+            />
+            <input
+              type="text"
+              data-step-idx="${idx}"
+              data-step-field="subFormula"
+              value="${(st.subFormula || "").replace(/"/g, "&quot;")}"
+              placeholder="Short visual hint"
+              class="step-edit-input bg-navy-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 focus:border-neon-cyan focus:outline-none"
+            />
+          </div>
+          <input
+            type="text"
+            data-step-idx="${idx}"
+            data-step-field="narration"
+            value="${(st.narration || "").replace(/"/g, "&quot;")}"
+            placeholder="Custom spoken explanation / subtitle..."
+            class="step-edit-input w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:border-neon-yellow focus:outline-none"
+          />
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".step-edit-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const i = parseInt(inp.dataset.stepIdx, 10);
+          const f = inp.dataset.stepField;
+          if (APP_STATE.steps[i]) {
+            APP_STATE.steps[i][f] = inp.value;
+            renderVideoFrame(0);
+          }
+        });
+      });
+
+      container.querySelectorAll(".step-preview-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEngine.unlock();
+          const idx = parseInt(btn.dataset.jumpIdx, 10);
+          APP_STATE.currentTime = idx * APP_STATE.stepDuration + 0.15;
+          APP_STATE.lastTriggeredStepIndex = idx;
+          updateTimelineUI();
+          triggerStepEntrance(idx);
+          renderVideoFrame(0);
+        });
+      });
+
+      container.querySelectorAll(".step-delete-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.delIdx, 10);
+          APP_STATE.steps.splice(idx, 1);
+          renderStepsEditor();
+          updateTimelineUI();
+          renderVideoFrame(0);
+        });
+      });
+    }
+
+    function triggerSolve(autoPlay = true) {
+      const input = document.getElementById("mathInput").value;
+      try {
+        const solved = solveMathProblem(input, APP_STATE.lang);
+        APP_STATE.question = solved.question;
+        APP_STATE.category = solved.category;
+        APP_STATE.verifiedAnswer = solved.verifiedAnswer;
+        APP_STATE.steps = solved.steps;
+
+        document.getElementById("verifiedText").textContent = `${I18N[APP_STATE.lang].verified} (${solved.verifiedAnswer})`;
+        renderStepsEditor();
+        resetPlayback(autoPlay);
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function setAspectRatio(ratio) {
+      APP_STATE.aspectRatio = ratio;
+      const container = document.getElementById("canvasStageContainer");
+      const btn916 = document.getElementById("btnAspect916");
+      const btn169 = document.getElementById("btnAspect169");
+
+      if (ratio === "9:16") {
+        container.style.aspectRatio = "9 / 16";
+        container.style.maxHeight = "60vh";
+        btn916.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-neon-cyan text-navy-950 shadow";
+        btn169.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+      } else {
+        container.style.aspectRatio = "16 / 9";
+        container.style.maxHeight = "44vh";
+        btn169.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-neon-cyan text-navy-950 shadow";
+        btn916.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+      }
+      updateCanvasResolution(1.0);
+      renderVideoFrame(0);
+    }
+
+    function setLanguage(lang) {
+      APP_STATE.lang = lang;
+      document.getElementById("quickLangSelect").value = lang;
+      ["en", "hi", "brx"].forEach(code => {
+        const card = document.getElementById(`langCard-${code}`);
+        if (card) {
+          card.className = code === lang
+            ? "lang-card p-3 rounded-2xl border border-neon-cyan bg-neon-cyan/15 text-left transition"
+            : "lang-card p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition";
+        }
+      });
+      triggerSolve(true);
+      showToast(`Language switched to ${lang === "en" ? "English" : lang === "hi" ? "हिन्दी (Hindi)" : "बर' (Bodo)"}`, "info");
+    }
+
+    function updateStageAudioIndicator() {
+      const anyAudio = APP_STATE.ttsEnabled || APP_STATE.sfxEnabled;
+      const btn = document.getElementById("btnStageAudioToggle");
+      const icon = document.getElementById("stageAudioIcon");
+      const label = document.getElementById("stageAudioLabel");
+      if (anyAudio) {
+        icon.textContent = "🔊";
+        label.textContent = "Sound ON";
+        btn.className = "px-2.5 py-1 rounded-full bg-neon-cyan/15 border border-neon-cyan/35 text-neon-cyan text-[11px] font-extrabold flex items-center gap-1";
+      } else {
+        icon.textContent = "🔇";
+        label.textContent = "Muted";
+        btn.className = "px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-slate-400 text-[11px] font-extrabold flex items-center gap-1";
+      }
+    }
+
+    function applyColorPreset(bg, primary, accent, highlight) {
+      APP_STATE.colors = { bg, primary, accent, highlight };
+      document.getElementById("colorPrimaryInput").value = primary;
+      document.getElementById("colorAccentInput").value = accent;
+      document.getElementById("colorHighlightInput").value = highlight;
+      renderVideoFrame(0);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".studio-tab").forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = isTarget
+          ? "studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30"
+          : "studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5";
+      });
+    }
+
+    // Local Storage Project Management
+    const STORAGE_KEY = "hb_ai_maths_projects_v1";
+
+    function getSavedProjects() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function updateSavedBadge() {
+      document.getElementById("savedCountBadge").textContent = getSavedProjects().length;
+    }
+
+    function saveCurrentProject() {
+      const list = getSavedProjects();
+      const proj = {
+        id: Date.now(),
+        savedAt: new Date().toLocaleString(),
+        question: APP_STATE.question,
+        category: APP_STATE.category,
+        verifiedAnswer: APP_STATE.verifiedAnswer,
+        lang: APP_STATE.lang,
+        aspectRatio: APP_STATE.aspectRatio,
+        channelName: APP_STATE.channelName,
+        colors: { ...APP_STATE.colors },
+        steps: JSON.parse(JSON.stringify(APP_STATE.steps))
+      };
+      list.unshift(proj);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25)));
+      updateSavedBadge();
+      showToast(`Saved "${APP_STATE.question}" locally!`, "success");
+    }
+
+    function renderSavedProjectsModal() {
+      const list = getSavedProjects();
+      const container = document.getElementById("savedProjectsList");
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No saved projects yet. Tap the Save icon under the video preview to store projects on this device!</div>`;
+        return;
+      }
+      container.innerHTML = list.map(p => `
+        <div class="p-3 rounded-2xl bg-navy-950 border border-white/10 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-mono font-extrabold text-sm text-neon-yellow">${p.question} <span class="text-xs text-slate-400 font-sans">(${p.aspectRatio})</span></div>
+            <div class="text-[11px] text-slate-400">${p.category} • ${p.savedAt}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-load-id="${p.id}" class="proj-load-btn px-3 py-1.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold">Load</button>
+            <button type="button" data-del-id="${p.id}" class="proj-del-btn px-2.5 py-1.5 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".proj-load-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.loadId);
+          const proj = getSavedProjects().find(p => p.id === id);
+          if (!proj) return;
+          APP_STATE.question = proj.question;
+          APP_STATE.category = proj.category;
+          APP_STATE.verifiedAnswer = proj.verifiedAnswer;
+          APP_STATE.lang = proj.lang || "en";
+          APP_STATE.channelName = proj.channelName || "HB Maths Tricks";
+          APP_STATE.colors = proj.colors || APP_STATE.colors;
+          APP_STATE.steps = proj.steps;
+
+          document.getElementById("mathInput").value = proj.question;
+          document.getElementById("channelNameInput").value = APP_STATE.channelName;
+          document.getElementById("verifiedText").textContent = `Verified ✓ (${proj.verifiedAnswer})`;
+          setAspectRatio(proj.aspectRatio || "9:16");
+          renderStepsEditor();
+          resetPlayback(true);
+          document.getElementById("projectsModal").classList.add("hidden");
+          showToast(`Loaded "${proj.question}"`, "success");
+        });
+      });
+
+      container.querySelectorAll(".proj-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.delId);
+          const filtered = getSavedProjects().filter(p => p.id !== id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+          updateSavedBadge();
+          renderSavedProjectsModal();
+        });
+      });
+    }
+
+    let toastTimeout;
+    function showToast(msg, type = "info") {
+      const banner = document.getElementById("toastBanner");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      banner.classList.remove("hidden", "bg-red-950/90", "border-red-400/40", "text-red-100", "bg-emerald-950/90", "border-emerald-400/40", "text-emerald-100", "bg-navy-900/95", "border-neon-cyan/40", "text-slate-100");
+      if (type === "error") {
+        icon.textContent = "⚠️";
+        banner.classList.add("bg-red-950/90", "border-red-400/40", "text-red-100");
+      } else if (type === "success") {
+        icon.textContent = "✅";
+        banner.classList.add("bg-emerald-950/90", "border-emerald-400/40", "text-emerald-100");
+      } else {
+        icon.textContent = "💡";
+        banner.classList.add("bg-navy-900/95", "border-neon-cyan/40", "text-slate-100");
+      }
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add("hidden"), 4200);
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION & GLOBAL INTERACTION UNLOCK
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCanvasResolution(1.0);
+      detectSupportedVideoFormats();
+      renderTemplates("all");
+      updateSavedBadge();
+
+      // Unlock AudioContext + SpeechSynthesis on first user tap anywhere
+      const unlockOnce = () => {
+        SoundEngine.unlock();
+        if ("speechSynthesis" in window) {
+          populateVoices();
+          try {
+            const warm = new SpeechSynthesisUtterance("");
+            warm.volume = 0;
+            window.speechSynthesis.speak(warm);
+          } catch (_) {}
+        }
+        document.removeEventListener("pointerdown", unlockOnce);
+        document.removeEventListener("keydown", unlockOnce);
+      };
+      document.addEventListener("pointerdown", unlockOnce);
+      document.addEventListener("keydown", unlockOnce);
+
+      loadQuizStats();
+      loadPhoneStoragePool();
+      loadDoubtChatHistory();
+
+      // AI Maths Doubt Chat bindings
+      document.getElementById("btnAskDoubtAi").addEventListener("click", () => {
+        const inp = document.getElementById("doubtChatInput");
+        const val = inp.value;
+        inp.value = "";
+        askDoubtTutor(val);
+      });
+      document.getElementById("doubtChatInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const inp = document.getElementById("doubtChatInput");
+          const val = inp.value;
+          inp.value = "";
+          askDoubtTutor(val);
+        }
+      });
+      document.querySelectorAll(".doubt-chip-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          askDoubtTutor(btn.dataset.doubt);
+        });
+      });
+      document.getElementById("btnClearDoubtChat").addEventListener("click", () => {
+        doubtChatHistory = [getDefaultDoubtWelcome(APP_STATE.lang)];
+        try { localStorage.removeItem(DOUBT_CHAT_KEY); } catch (_) {}
+        renderDoubtChatFeed();
+        showToast("Doubt chat cleared.", "info");
+      });
+
+      // Random Quiz & Phone Storage Auto-Solver bindings
+      document.getElementById("btnRandomQuiz").addEventListener("click", () => {
+        SoundEngine.unlock();
+        generateRandomQuizQuestion(true);
+      });
+      document.getElementById("btnAutoPickStorageSolve").addEventListener("click", () => {
+        autoPickRandomSavedAndSolve();
+      });
+      document.getElementById("btnCheckQuizAnswer").addEventListener("click", () => {
+        SoundEngine.unlock();
+        checkQuizAnswer();
+      });
+      document.getElementById("quizAnswerInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          SoundEngine.unlock();
+          checkQuizAnswer();
+        }
+      });
+      document.getElementById("btnQuizToVideo").addEventListener("click", () => {
+        SoundEngine.unlock();
+        if (APP_STATE.quiz.activeQuestion) {
+          document.getElementById("mathInput").value = APP_STATE.quiz.activeQuestion.q;
+          triggerSolve(true);
+        }
+      });
+      document.getElementById("btnNextQuizQuestion").addEventListener("click", () => {
+        SoundEngine.unlock();
+        generateRandomQuizQuestion(true);
+      });
+      document.getElementById("questionsFileInput").addEventListener("change", (e) => {
+        SoundEngine.unlock();
+        const file = e.target.files?.[0];
+        if (file) handleQuestionsFileUpload(file);
+        e.target.value = "";
+      });
+      document.getElementById("btnClearUploadedQueue").addEventListener("click", () => {
+        APP_STATE.uploadedQuestions = [];
+        APP_STATE.phoneStoragePool = [];
+        try { localStorage.removeItem(STORAGE_POOL_KEY); } catch (_) {}
+        document.getElementById("phoneStorageStatusText").textContent = "Pick from phone storage (image/*, .txt, .csv, .md, .json, .pdf) or auto-pick a random question & solve.";
+        renderUploadedQuestionsQueue();
+      });
+
+      // Voice Engine Mode selector
+      document.getElementById("voiceEngineModeSelect").addEventListener("change", (e) => {
+        SoundEngine.unlock();
+        APP_STATE.voiceEngineMode = e.target.value;
+        if (APP_STATE.voiceEngineMode === "sfx") {
+          cancelSpeechQueue();
+          updateVoiceStatus("Sound FX Only mode active", "off");
+          SoundEngine.playStepPop(2);
+        } else if (APP_STATE.voiceEngineMode === "speech") {
+          updateVoiceStatus("Speech Only mode active", "ok");
+          const curStep = APP_STATE.steps[Math.max(0, APP_STATE.lastTriggeredStepIndex)];
+          if (curStep) speakText(curStep.narration);
+        } else {
+          populateVoices();
+          SoundEngine.playStepPop(1);
+        }
+      });
+
+      // Show unlock audio badge if AudioContext starts suspended
+      SoundEngine.init();
+      if (SoundEngine.ctx && SoundEngine.ctx.state === "suspended") {
+        document.getElementById("btnUnlockAudioOverlay").classList.remove("hidden");
+      }
+      document.getElementById("btnUnlockAudioOverlay").addEventListener("click", () => {
+        SoundEngine.unlock();
+        SoundEngine.playSuccessChime();
+        const curStep = APP_STATE.steps[Math.max(0, APP_STATE.lastTriggeredStepIndex)];
+        if (curStep) speakText(curStep.narration);
+      });
+
+      // Stage quick audio mute/unmute toggle
+      document.getElementById("btnStageAudioToggle").addEventListener("click", () => {
+        SoundEngine.unlock();
+        const nextState = !(APP_STATE.ttsEnabled || APP_STATE.sfxEnabled);
+        APP_STATE.ttsEnabled = nextState;
+        APP_STATE.sfxEnabled = nextState;
+        document.getElementById("toggleTts").checked = nextState;
+        document.getElementById("toggleSfx").checked = nextState;
+        if (!nextState && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (nextState) SoundEngine.playStepPop(1);
+        updateStageAudioIndicator();
+        renderVideoFrame(0);
+      });
+
+      // Aspect ratio buttons
+      document.getElementById("btnAspect916").addEventListener("click", () => setAspectRatio("9:16"));
+      document.getElementById("btnAspect169").addEventListener("click", () => setAspectRatio("16:9"));
+
+      // Studio Tabs
+      document.querySelectorAll(".studio-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Solver & Quick Example Chips
+      document.getElementById("btnSolveGenerate").addEventListener("click", () => {
+        SoundEngine.unlock();
+        triggerSolve(true);
+      });
+      document.getElementById("mathInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          SoundEngine.unlock();
+          triggerSolve(true);
+        }
+      });
+      document.querySelectorAll(".quick-expr-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEngine.unlock();
+          document.getElementById("mathInput").value = btn.dataset.expr;
+          triggerSolve(true);
+        });
+      });
+      document.getElementById("btnAiEnhance").addEventListener("click", () => {
+        SoundEngine.unlock();
+        enhanceWithGeminiAI();
+      });
+
+      document.getElementById("btnAddCustomStep").addEventListener("click", () => {
+        APP_STATE.steps.push({
+          formula: "New Calculation Step",
+          subFormula: "Custom Note",
+          narration: "Next calculation step.",
+          boxHighlight: true
+        });
+        renderStepsEditor();
+        updateTimelineUI();
+      });
+
+      // Template Category Filter Buttons
+      document.querySelectorAll(".tpl-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tpl-cat-btn").forEach(b => {
+            b.className = "tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold";
+          });
+          btn.className = "tpl-cat-btn px-3 py-1.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold";
+          renderTemplates(btn.dataset.cat);
+        });
+      });
+
+      // Language selectors
+      document.getElementById("quickLangSelect").addEventListener("change", (e) => {
+        SoundEngine.unlock();
+        setLanguage(e.target.value);
+      });
+      document.querySelectorAll(".lang-card").forEach(card => {
+        card.addEventListener("click", () => {
+          SoundEngine.unlock();
+          setLanguage(card.dataset.lang);
+        });
+      });
+
+      // Transport controls
+      document.getElementById("btnPlayPause").addEventListener("click", () => {
+        SoundEngine.unlock();
+        const totalDur = APP_STATE.steps.length * APP_STATE.stepDuration;
+        if (!APP_STATE.isPlaying && APP_STATE.currentTime >= totalDur - 0.05) {
+          resetPlayback(true);
+        } else {
+          const nextPlay = !APP_STATE.isPlaying;
+          setPlayingState(nextPlay);
+          if (nextPlay) {
+            const curIdx = Math.min(APP_STATE.steps.length - 1, Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration));
+            triggerStepEntrance(curIdx);
+          }
+        }
+      });
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        SoundEngine.unlock();
+        resetPlayback(true);
+      });
+      document.getElementById("btnPrevStep").addEventListener("click", () => {
+        SoundEngine.unlock();
+        const curIdx = Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration);
+        const target = Math.max(0, curIdx - 1);
+        APP_STATE.currentTime = target * APP_STATE.stepDuration + 0.15;
+        APP_STATE.lastTriggeredStepIndex = target;
+        updateTimelineUI();
+        triggerStepEntrance(target);
+        renderVideoFrame(0);
+      });
+      document.getElementById("btnNextStep").addEventListener("click", () => {
+        SoundEngine.unlock();
+        const curIdx = Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration);
+        const target = Math.min(APP_STATE.steps.length - 1, curIdx + 1);
+        APP_STATE.currentTime = target * APP_STATE.stepDuration + 0.15;
+        APP_STATE.lastTriggeredStepIndex = target;
+        updateTimelineUI();
+        triggerStepEntrance(target);
+        renderVideoFrame(0);
+      });
+      document.getElementById("timelineScrubber").addEventListener("input", (e) => {
+        const totalDur = APP_STATE.steps.length * APP_STATE.stepDuration;
+        APP_STATE.currentTime = (parseInt(e.target.value, 10) / 1000) * totalDur;
+        updateTimelineUI();
+        renderVideoFrame(0);
+      });
+
+      // Voice & SFX settings
+      document.getElementById("toggleTts").addEventListener("change", (e) => {
+        APP_STATE.ttsEnabled = e.target.checked;
+        if (!APP_STATE.ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        updateStageAudioIndicator();
+        renderVideoFrame(0);
+      });
+      document.getElementById("toggleSfx").addEventListener("change", (e) => {
+        SoundEngine.unlock();
+        APP_STATE.sfxEnabled = e.target.checked;
+        if (APP_STATE.sfxEnabled) SoundEngine.playStepPop(2);
+        updateStageAudioIndicator();
+      });
+      document.getElementById("voiceGenderSelect").addEventListener("change", (e) => {
+        APP_STATE.voiceGender = e.target.value;
+      });
+      document.getElementById("systemVoiceSelect").addEventListener("change", (e) => {
+        APP_STATE.selectedVoiceURI = e.target.value;
+      });
+      document.getElementById("ttsRateSlider").addEventListener("input", (e) => {
+        APP_STATE.ttsRate = parseFloat(e.target.value);
+        document.getElementById("ttsRateLabel").textContent = `${APP_STATE.ttsRate.toFixed(2)}x`;
+      });
+      document.getElementById("ttsVolumeSlider").addEventListener("input", (e) => {
+        APP_STATE.ttsVolume = parseFloat(e.target.value);
+        document.getElementById("ttsVolumeLabel").textContent = `${Math.round(APP_STATE.ttsVolume * 100)}%`;
+      });
+      document.getElementById("btnTestVoice").addEventListener("click", () => {
+        SoundEngine.unlock();
+        if (APP_STATE.voiceEngineMode !== "speech") {
+          SoundEngine.playSuccessChime();
+        }
+        const sample = APP_STATE.steps[0]?.narration || "Welcome to HB AI Maths Video Maker!";
+        if (APP_STATE.voiceEngineMode !== "sfx") {
+          const prevTts = APP_STATE.ttsEnabled;
+          APP_STATE.ttsEnabled = true;
+          speakText(sample);
+          APP_STATE.ttsEnabled = prevTts;
+        } else {
+          playFallbackSyllableCadence(sample);
+        }
+        showToast("Testing voice narration & sound effects...", "info");
+      });
+
+      // Design & Branding controls
+      document.getElementById("channelNameInput").addEventListener("input", (e) => {
+        APP_STATE.channelName = e.target.value;
+        renderVideoFrame(0);
+      });
+      document.getElementById("channelLogoInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            APP_STATE.logoImage = img;
+            renderVideoFrame(0);
+            showToast("Channel logo updated!", "success");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("btnClearLogo").addEventListener("click", () => {
+        APP_STATE.logoImage = null;
+        document.getElementById("channelLogoInput").value = "";
+        renderVideoFrame(0);
+      });
+      document.getElementById("animSpeedSlider").addEventListener("input", (e) => {
+        APP_STATE.animSpeed = parseFloat(e.target.value);
+        document.getElementById("animSpeedLabel").textContent = `${APP_STATE.animSpeed.toFixed(1)}x`;
+      });
+      document.getElementById("stepDurationSlider").addEventListener("input", (e) => {
+        APP_STATE.stepDuration = parseFloat(e.target.value);
+        document.getElementById("stepDurationLabel").textContent = `${APP_STATE.stepDuration.toFixed(1)}s`;
+        updateTimelineUI();
+      });
+      document.getElementById("colorPrimaryInput").addEventListener("input", (e) => {
+        APP_STATE.colors.primary = e.target.value;
+        renderVideoFrame(0);
+      });
+      document.getElementById("colorAccentInput").addEventListener("input", (e) => {
+        APP_STATE.colors.accent = e.target.value;
+        renderVideoFrame(0);
+      });
+      document.getElementById("colorHighlightInput").addEventListener("input", (e) => {
+        APP_STATE.colors.highlight = e.target.value;
+        renderVideoFrame(0);
+      });
+
+      document.getElementById("presetNavy").addEventListener("click", () => applyColorPreset("#060B19", "#FFFFFF", "#22D3EE", "#FACC15"));
+      document.getElementById("presetRoyal").addEventListener("click", () => applyColorPreset("#0F0722", "#FFFFFF", "#F472B6", "#FACC15"));
+      document.getElementById("presetChalk").addEventListener("click", () => applyColorPreset("#04130D", "#ECFDF5", "#34D399", "#FDE047"));
+
+      // Export & Modals
+      document.getElementById("btnStartExport").addEventListener("click", exportRenderedVideo);
+      document.getElementById("btnQuickExportTop").addEventListener("click", () => {
+        switchTab("export");
+        exportRenderedVideo();
+      });
+      document.getElementById("btnSaveProject").addEventListener("click", saveCurrentProject);
+      document.getElementById("btnProjectsModal").addEventListener("click", () => {
+        renderSavedProjectsModal();
+        document.getElementById("projectsModal").classList.remove("hidden");
+      });
+      document.getElementById("btnGuideModal").addEventListener("click", () => {
+        document.getElementById("guideModal").classList.remove("hidden");
+      });
+      document.getElementById("btnCloseToast").addEventListener("click", () => {
+        document.getElementById("toastBanner").classList.add("hidden");
+      });
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.closeModal).classList.add("hidden");
+        });
+      });
+
+      // Solve default problem and immediately start the live animation loop!
+      triggerSolve(true);
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>
+```
